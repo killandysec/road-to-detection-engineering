@@ -4,37 +4,430 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080709">
-  <meta name="description" content="Road to HTB CDEP. A selective guide to the 13-module HTB Certified Detection Engineering Principal path, with targeted preparation and optional deeper study.">
+  <meta name="description" content="A 25-stage guide to HTB Certified Detection Engineering Principal. Work through all 13 modules in order, with free readings and practical checks before you need each skill.">
   <meta property="og:title" content="Road to HTB CDEP">
-  <meta property="og:description" content="DE&TH DIARIES: CDEP modules, targeted preparation, and optional deeper study.">
+  <meta property="og:description" content="A 25-stage guide to HTB Certified Detection Engineering Principal. Work through all 13 modules in order, with free readings and practical checks before you need each skill.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Road to HTB CDEP · DE&amp;TH DIARIES">
-  <meta name="twitter:description" content="13 confirmed HTB path modules, focused preparation, and optional deeper study.">
+  <meta name="twitter:description" content="A 25-stage guide to HTB Certified Detection Engineering Principal. Work through all 13 modules in order, with free readings and practical checks before you need each skill.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://thefinalflex.github.io/road-to-detection-engineering/">
-  <link rel="canonical" href="https://thefinalflex.github.io/road-to-detection-engineering/">
+  <meta property="og:url" content="https://killandysec.github.io/road-to-detection-engineering/">
+  <link rel="canonical" href="https://killandysec.github.io/road-to-detection-engineering/">
   <title>Road to HTB CDEP · DE&amp;TH DIARIES</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=9">
-  <script defer src="data.js?v=8"></script>
-  <script defer src="app.js?v=8"></script>
+  <link rel="stylesheet" href="styles.css?v=20261219">
+  <script defer src="app.js?v=20261219"></script>
 </head>
 <body>
   <a class="skip-link" href="#roadmap">Skip to roadmap</a>
   <main class="page">
-    <a class="brand" href="https://deathdiaries.com/blogs"><img src="brand-wordmark.png" alt="DE&TH DIARIES" width="210" height="74"><span>Field notes ↗</span></a>
+    <a class="brand" href="https://deathdiaries.com/blogs"><img src="brand-wordmark.png" alt="DE&TH DIARIES" width="210" height="74"><span>Field notes</span></a>
     <header class="page-header">
-      <h1><span>Road to</span>HTB CDEP</h1>
+      <h1><span>Road to</span> HTB CDEP</h1>
       <figure class="architecture"><img class="cyber-industrial" src="cyber-industrial.webp" alt="Industrial towers and dense cables, in the purple DE&amp;TH DIARIES palette" width="736" height="1308" fetchpriority="high"><img class="blame-architecture" src="https://i.pinimg.com/originals/76/86/8b/76868b0a032dbe0d4eab1f9badb4a2e5.jpg" alt="Industrial architecture and narrow bridges from BLAME! by Tsutomu Nihei" referrerpolicy="no-referrer" width="900" height="900"></figure>
     </header>
-    <div class="guide-intro"><p>HTB Certified Detection Engineering Principal.<br>13 required path modules, with preparation where it helps.</p><details class="topic official-path-order"><summary>Official HTB path order<span class="topic-chevron" aria-hidden="true">+</span></summary><ol id="official-order"></ol></details><p class="sequence-note">Modules follow HTB’s official path order. Preparation notes fill gaps along the way.</p></div>
+    <div class="guide-intro">
+      <div class="edition">Edition 2.0 · December 19, 2026</div>
+      <p class="lead">A 25-stage guide to HTB Certified Detection Engineering Principal. Work through all 13 modules in order, with free readings and practical checks before you need each skill.</p>
+      <p>Try the practice check first. If you can already do it, skip the review. Complete every HTB path module and its assessments in Academy.</p>
+      <nav class="links"><a href="#topic-purple-intro" id="resume">Start at stage 01</a><a href="roadmap.md" download>Download Markdown</a></nav>
+      <div class="meter" hidden><progress value="0" max="25" aria-label="Completed stages"></progress><output aria-live="polite"></output></div>
+      <div class="storage" hidden>Progress stays in this browser. Academy tracks certification credit.</div>
+      <details class="topic guide" id="changes"><summary>What changed in 2.0<span class="topic-chevron" aria-hidden="true">+</span></summary><ul><li>The range comes first, after the required Purple introduction. The opening check helps experienced analysts decide what to skip.</li><li>Prepare for the first decompiler example in module 02. Follow a small program you compiled before looking at unfamiliar code.</li><li>Three recommendations from the original guide now have practice checks before modules 05, 09 and 12. They cover crash evidence, Windows privileges and domain trust.</li><li>Use the free Windows and Linux readings in sequence. Each group identifies the corresponding TrainSec chapters for readers who already own them.</li><li>Finish with an unfamiliar case, a tested detection and a report another analyst can reproduce.</li><li>Check off stages in the browser and resume at the first unfinished one. The Markdown edition has its own checklist.</li></ul></details>
+      <details class="topic guide" id="path"><summary>Official HTB path · 13 modules<span class="topic-chevron" aria-hidden="true">+</span></summary><p>The Purple introduction is required for the range. The other prep stages are study recommendations. The free readings cover selected concepts. HTB labs and TrainSec videos require separate access.</p><ol id="official-order"><li><a href="#topic-detection-range">Detection &amp; OpSec Cyber Range</a></li><li><a href="#topic-intro-detection-engineering">Introduction to Detection Engineering</a></li><li><a href="#topic-htb-windbg">Introduction to Dynamic Analysis with WinDbg</a></li><li><a href="#topic-process-injection">Process Injection Attacks and Detection</a></li><li><a href="#topic-linux-injection">Linux Process Injections &amp; Detections</a></li><li><a href="#topic-low-level-detectability">Windows Low Level Detectability</a></li><li><a href="#topic-token-manipulation">Detecting Access Token Manipulation Attacks</a></li><li><a href="#topic-api-monitoring">Windows API Monitoring and Hooking</a></li><li><a href="#topic-privesc-tradecraft">Privilege Escalation Tradecraft Analysis</a></li><li><a href="#topic-persistence-tradecraft">Persistence Tradecraft Analysis</a></li><li><a href="#topic-wmi-tradecraft">WMI Tradecraft Analysis</a></li><li><a href="#topic-credential-access-tradecraft">Credential Access Tradecraft Analysis</a></li><li><a href="#topic-kernel-telemetry">Windows Kernel Telemetry &amp; Detection Techniques</a></li></ol><ul class="readings"><li><a href="https://academy.hackthebox.com/path/preview/detection-engineer" target="_blank" rel="noopener noreferrer">Official path</a></li><li><a href="https://academy.hackthebox.com/preview/certifications/htb-certified-detection-engineering-principal" target="_blank" rel="noopener noreferrer">Exam rules</a></li><li><a href="https://help.hackthebox.com/en/articles/12741910-academy-modules-paths" target="_blank" rel="noopener noreferrer">HTB study estimates</a></li></ul></details>
+      <details class="topic guide" id="pace"><summary>Planning a five-hour study day<span class="topic-chevron" aria-hidden="true">+</span></summary><p>HTB estimates 600 hours for the path alone. My planning range is 1,200–1,500 hours including foundations, labs, review and the mock report. Your experience will change that estimate.</p><p>At five hours per study day, that works out to 240–300 days. Six days a week gives you 40–50 weeks. Reserve separate time for the exam, grading and a possible retake.</p><p>Spend two hours learning, two practicing the same material and one checking your work. Recalculate after stages 06, 08 and 19 using your actual hours.</p><a href="https://help.hackthebox.com/en/articles/12741910-academy-modules-paths" target="_blank" rel="noopener noreferrer">HTB study estimates</a></details>
+    </div>
     <section id="roadmap" aria-label="Study roadmap">
-      <div id="roadmap-content"></div>
-      <noscript><p><a href="roadmap.md">Read the guide in Markdown</a>.</p></noscript>
+    <section class="phase" id="foundations" aria-labelledby="heading-foundations">
+      <h2 id="heading-foundations">Start in the range</h2>
+      <div class="phase-body"><div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="purple-intro" aria-label="Complete stage 01 · Intro to Academy’s Purple Modules"></label>
+    <details class="topic" id="topic-purple-intro">
+      <summary><span class="ordinal">01</span><span><small>Required before the range</small>Intro to Academy’s Purple Modules</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">HTB requires this introduction before the range. It sits outside the 13 modules that count toward the certification.</p>
+
+        <section class="reading" id="topic-soc-foundations"><h4>Check your SOC fundamentals</h4><p>Take one alert you have worked. Name the source, show why it matched and explain one harmless alternative. HTB assumes SOC Analyst knowledge. You can skip familiar topics, and passing CDSA is optional.</p><ul class="readings"><li><a href="https://sigmahq.io/docs/" target="_blank" rel="noopener noreferrer">Sigma documentation</a></li><li><a href="https://academy.hackthebox.com/path/preview/soc-analyst" target="_blank" rel="noopener noreferrer">SOC Analyst background · HTB</a></li></ul></section>
+<section class="reading"><h4>Complete the introduction</h4><p>Check your progress in Academy. Work through sections 1–8 for the introduction and Windows, 9–13 for Linux and 14 for file transfer. If Academy already shows completion, go to the range.</p><ul class="readings"><li><a href="https://academy.hackthebox.com/course/preview/intro-to-academys-purple-modules" target="_blank" rel="noopener noreferrer">Open the Purple introduction</a></li><li><a href="https://academy.hackthebox.com/course/preview/detection--opsec-cyber-range" target="_blank" rel="noopener noreferrer">HTB prerequisite notice</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> You can locate a Windows event, a Linux log and a network capture in the lab, then explain which tool you would use to inspect each.</p>
+
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="detection-range" aria-label="Complete stage 02 · Detection &amp; OpSec Cyber Range"></label>
+    <details class="topic" id="topic-detection-range">
+      <summary><span class="ordinal">02</span><span><small>HTB 01 · 9 sections</small>Detection &amp; OpSec Cyber Range</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Follow one ordinary event from a lab machine into the SIEM. Record the event time, ingestion time and an identifier you can match across sources.</p>
+        <a href="https://academy.hackthebox.com/course/preview/detection--opsec-cyber-range" target="_blank" rel="noopener noreferrer">Open HTB module 01</a>
+        <section class="reading"><h4>Compare the two hosts</h4><p>Use one Windows record and one Linux record. Mark which fields came from the host and which the collector added.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon" target="_blank" rel="noopener noreferrer">Microsoft Sysmon events</a></li></ul></section>
+<section class="reading"><h4>After the range · Python</h4><p>Read a CSV file in Python. Count events by host, flag a malformed row and explain how bytes become text. If you need syntax practice, HTB Python sections 3–5 cover variables, conditions, loops and functions.</p><ul class="readings"><li><a href="https://docs.python.org/3/tutorial/datastructures.html#dictionaries" target="_blank" rel="noopener noreferrer">Dictionaries</a></li><li><a href="https://docs.python.org/3/library/stdtypes.html#bytes.decode" target="_blank" rel="noopener noreferrer">Decode bytes</a></li><li><a href="https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files" target="_blank" rel="noopener noreferrer">Reading files</a></li><li><a href="https://docs.python.org/3/tutorial/errors.html#handling-exceptions" target="_blank" rel="noopener noreferrer">Exceptions</a></li><li><a href="https://docs.python.org/3/library/csv.html#csv.DictReader" target="_blank" rel="noopener noreferrer">CSV reader</a></li><li><a href="https://academy.hackthebox.com/course/preview/introduction-to-python-3" target="_blank" rel="noopener noreferrer">Introduction to Python 3 · HTB</a></li></ul></section>
+<section class="reading"><h4>Practice data · events.csv</h4><p>Save these five invented rows with their header. Count records only when the host is present. Keep the final row in a separate error count.</p><pre><code>host,app,review
+FIN-7,reporter,1
+FIN-7,editor,0
+OPS-2,viewer,0
+FIN-7,reporter,1
+,reporter,1</code></pre><details class="solution"><summary>Check your count</summary><p>FIN-7 has three rows. OPS-2 has one. One row lacks a host. Two valid rows carry the review flag. The repeated entry is a record, and the data gives us no way to tell whether it represents a second action.</p></details></section>
+        <p class="goal"><strong>Practice check</strong> Show the raw event and the matching search result. Explain one way the search could miss it.</p>
+
+      </div>
+    </details>
+  </div></div></section>
+<section class="phase" id="programming-foundations" aria-labelledby="heading-programming-foundations">
+      <h2 id="heading-programming-foundations">Read the code</h2>
+      <div class="phase-body"><div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="programming" aria-label="Complete stage 03 · C · Build and debug a log counter"></label>
+    <details class="topic" id="topic-programming">
+      <summary><span class="ordinal">03</span><span><small>Study prep</small>C · Build and debug a log counter</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Use the 19 Learn-C exercises below. The numbers restart in the Advanced menu.</p>
+
+        <section class="reading"><h4>Learn the Basics · 01–10</h4><p>Finish each exercise before opening the next.</p><ul class="readings"><li><a href="https://www.learn-c.org/en/Hello,_World!" target="_blank" rel="noopener noreferrer">01 · Hello, World!</a></li><li><a href="https://www.learn-c.org/en/Variables_and_Types" target="_blank" rel="noopener noreferrer">02 · Variables and Types</a></li><li><a href="https://www.learn-c.org/en/Arrays" target="_blank" rel="noopener noreferrer">03 · Arrays</a></li><li><a href="https://www.learn-c.org/en/Multidimensional_Arrays" target="_blank" rel="noopener noreferrer">04 · Multidimensional Arrays</a></li><li><a href="https://www.learn-c.org/en/Conditions" target="_blank" rel="noopener noreferrer">05 · Conditions</a></li><li><a href="https://www.learn-c.org/en/Strings" target="_blank" rel="noopener noreferrer">06 · Strings</a></li><li><a href="https://www.learn-c.org/en/For_loops" target="_blank" rel="noopener noreferrer">07 · For loops</a></li><li><a href="https://www.learn-c.org/en/While_loops" target="_blank" rel="noopener noreferrer">08 · While loops</a></li><li><a href="https://www.learn-c.org/en/Functions" target="_blank" rel="noopener noreferrer">09 · Functions</a></li><li><a href="https://www.learn-c.org/en/Static" target="_blank" rel="noopener noreferrer">10 · Static</a></li></ul></section>
+<section class="reading"><h4>Advanced · 01–05 and 09–12</h4><p>Skip recursion, linked lists and binary trees for this pass.</p><ul class="readings"><li><a href="https://www.learn-c.org/en/Pointers" target="_blank" rel="noopener noreferrer">01 · Pointers</a></li><li><a href="https://www.learn-c.org/en/Structures" target="_blank" rel="noopener noreferrer">02 · Structures</a></li><li><a href="https://www.learn-c.org/en/Function_arguments_by_reference" target="_blank" rel="noopener noreferrer">03 · Function arguments by reference</a></li><li><a href="https://www.learn-c.org/en/Dynamic_allocation" target="_blank" rel="noopener noreferrer">04 · Dynamic allocation</a></li><li><a href="https://www.learn-c.org/en/Arrays_and_Pointers" target="_blank" rel="noopener noreferrer">05 · Arrays and Pointers</a></li><li><a href="https://www.learn-c.org/en/Unions" target="_blank" rel="noopener noreferrer">09 · Unions</a></li><li><a href="https://www.learn-c.org/en/Pointer_Arithmetics" target="_blank" rel="noopener noreferrer">10 · Pointer Arithmetics</a></li><li><a href="https://www.learn-c.org/en/Function_Pointers" target="_blank" rel="noopener noreferrer">11 · Function Pointers</a></li><li><a href="https://www.learn-c.org/en/Bitmasks" target="_blank" rel="noopener noreferrer">12 · Bitmasks</a></li></ul></section>
+<section class="reading"><h4>Build it locally</h4><p>Use the four valid rows from stage 02 as an array of records. Count the review flags. Follow the C build example, then use Locals and the call stack in the debugger. Explain what the compiler and linker produced.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/cpp/build/walkthrough-compile-a-c-program-on-the-command-line" target="_blank" rel="noopener noreferrer">Compile a C program</a></li><li><a href="https://learn.microsoft.com/en-us/visualstudio/debugger/getting-started-with-the-debugger-cpp" target="_blank" rel="noopener noreferrer">Visual Studio debugger</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> Build a small program that passes a record by pointer and counts rows with a chosen flag. Predict the result, inspect the counter in a debugger, change the condition and rerun.</p>
+        <details class="optional"><summary>Optional references and paid alternatives</summary><ul class="readings"><li><a href="https://cs50.harvard.edu/x/notes/2/#compiling" target="_blank" rel="noopener noreferrer">CS50 Week 2 · Compiling</a></li><li><a href="https://cs50.harvard.edu/x/notes/4/#memory" target="_blank" rel="noopener noreferrer">CS50 Week 4 · Memory</a></li></ul></details>
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="cpp" aria-label="Complete stage 04 · C++ · References, lifetime and dispatch"></label>
+    <details class="topic" id="topic-cpp">
+      <summary><span class="ordinal">04</span><span><small>Study prep</small>C++ · References, lifetime and dispatch</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Read the selected LearnCpp lessons in order. For each group, predict what a short example will print before you run it.</p>
+
+        <section class="reading"><h4>12–13 · References and members</h4><p>Follow one value through a reference and a pointer.</p><ul class="readings"><li><a href="https://www.learncpp.com/cpp-tutorial/value-categories-lvalues-and-rvalues/" target="_blank" rel="noopener noreferrer">12.2 · Value categories, lvalues and rvalues</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/lvalue-references/" target="_blank" rel="noopener noreferrer">12.3 · Lvalue references</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/lvalue-references-to-const/" target="_blank" rel="noopener noreferrer">12.4 · References to const</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/pass-by-lvalue-reference/" target="_blank" rel="noopener noreferrer">12.5 · Passing a reference</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/pass-by-const-lvalue-reference/" target="_blank" rel="noopener noreferrer">12.6 · Passing a const reference</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/member-selection-with-pointers-and-references/" target="_blank" rel="noopener noreferrer">13.12 · Member access through pointers</a></li></ul></section>
+<section class="reading"><h4>14–15 · Construction and lifetime</h4><p>Predict the order in which two objects leave nested scopes. Log construction and destruction, then run the program. Use 15.4 for an introduction or 19.3 for a closer look.</p><ul class="readings"><li><a href="https://www.learncpp.com/cpp-tutorial/introduction-to-classes/" target="_blank" rel="noopener noreferrer">14.2 · Classes</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/member-functions/" target="_blank" rel="noopener noreferrer">14.3 · Member functions</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/const-class-objects-and-const-member-functions/" target="_blank" rel="noopener noreferrer">14.4 · Const objects and methods</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/public-and-private-members-and-access-specifiers/" target="_blank" rel="noopener noreferrer">14.5 · Access control</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/introduction-to-constructors/" target="_blank" rel="noopener noreferrer">14.9 · Constructors</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/constructor-member-initializer-lists/" target="_blank" rel="noopener noreferrer">14.10 · Member initialization lists</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/the-hidden-this-pointer-and-member-function-chaining/" target="_blank" rel="noopener noreferrer">15.1 · The hidden `this` pointer</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/introduction-to-destructors/" target="_blank" rel="noopener noreferrer">15.4 · Destructors (if needed)</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/destructors/" target="_blank" rel="noopener noreferrer">19.3 · Destructors (reference)</a></li></ul></section>
+<section class="reading"><h4>24–25 · Inheritance and dispatch</h4><p>Compare calls with and without a virtual method.</p><ul class="readings"><li><a href="https://www.learncpp.com/cpp-tutorial/introduction-to-inheritance/" target="_blank" rel="noopener noreferrer">24.1 · Inheritance concepts</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/basic-inheritance-in-c/" target="_blank" rel="noopener noreferrer">24.2 · Base and derived classes</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/pointers-and-references-to-the-base-class-of-derived-objects/" target="_blank" rel="noopener noreferrer">25.1 · Base pointers and references</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/virtual-functions/" target="_blank" rel="noopener noreferrer">25.2 · Virtual functions and polymorphism</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/the-override-and-final-specifiers-and-covariant-return-types/" target="_blank" rel="noopener noreferrer">25.3 · Recognize override and final</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/early-binding-and-late-binding/" target="_blank" rel="noopener noreferrer">25.5 · Early and late binding</a></li><li><a href="https://www.learncpp.com/cpp-tutorial/the-virtual-table/" target="_blank" rel="noopener noreferrer">25.6 · Virtual tables</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> Explain when an object is destroyed, whether a function receives a copy or a reference, and which method runs through a base reference.</p>
+
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="htb-assembly" aria-label="Complete stage 05 · x86-64 assembly and calling conventions"></label>
+    <details class="topic" id="topic-htb-assembly">
+      <summary><span class="ordinal">05</span><span><small>Study prep</small>x86-64 assembly and calling conventions</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">First check that you can navigate a Linux shell, read permissions and run a program you wrote. Choose one assembly course.</p>
+
+        <section class="reading" id="topic-linux-foundations"><h4>Check the shell</h4><p>If you need a refresher, cover files, processes, permissions and basic connectivity before assembly.</p><ul class="readings"><li><a href="https://academy.hackthebox.com/course/preview/linux-fundamentals" target="_blank" rel="noopener noreferrer">Linux Fundamentals · HTB</a></li><li><a href="https://academy.hackthebox.com/course/preview/introduction-to-networking" target="_blank" rel="noopener noreferrer">Networking · HTB</a></li></ul></section>
+<section class="reading"><h4>Choose one route</h4><p>HTB recommends its Assembly module. Focus on architecture and data (1–5), the debugger (6–9), control flow (10–15) and calls (16–20). Finish through section 24 if taking the module. OST2 Arch1001 is a free alternative for these fundamentals.</p><ul class="readings"><li><a href="https://academy.hackthebox.com/course/preview/intro-to-assembly-language" target="_blank" rel="noopener noreferrer">Intro to Assembly Language · HTB</a></li><li><a href="https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2%2BArch1001_x86-64_Asm%2B2021_v1/about" target="_blank" rel="noopener noreferrer">OST2 Arch1001 · free</a></li></ul></section>
+<section class="reading"><h4>Compare calling conventions</h4><p>Use the Microsoft parameter passing and return value sections to check how the Windows example differs from the Linux example.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention?view=msvc-170" target="_blank" rel="noopener noreferrer">Microsoft · x64 calling convention</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> Match the inputs, branch, return value and stack frame of your C function to its compiled representation on Windows and Linux.</p>
+
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="windows-internals" aria-label="Complete stage 06 · Windows foundations and WinDbg"></label>
+    <details class="topic" id="topic-windows-internals">
+      <summary><span class="ordinal">06</span><span><small>Study prep</small>Windows foundations and WinDbg</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Follow the free readings in order, or use the corresponding Windows Internals Day 1 chapters.</p>
+
+        <section class="reading"><h4>Core Concepts</h4><p>Start with process identity, thread state and virtual memory.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/procthread/about-processes-and-threads" target="_blank" rel="noopener noreferrer">Processes and Threads</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space" target="_blank" rel="noopener noreferrer">Virtual Address Space</a></li></ul></section>
+<section class="reading"><h4>System Architecture</h4><p>Read the two user-mode paragraphs in Libraries and Headers. Sketch where a Windows API request crosses into the OS.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode" target="_blank" rel="noopener noreferrer">User Mode and Kernel Mode</a></li><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/libraries-and-headers" target="_blank" rel="noopener noreferrer">Libraries and Headers</a></li></ul></section>
+<section class="reading"><h4>Using WinDbg · Miscellaneous Topics</h4><p>Use the Notepad example. Identify the process, its session and what a handle refers to.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/getting-started-with-windbg#open-notepad-and-attach-windbg" target="_blank" rel="noopener noreferrer">first WinDbg example with Notepad</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/sysinfo/handles-and-objects" target="_blank" rel="noopener noreferrer">Handles and Objects</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/termserv/terminal-services-sessions" target="_blank" rel="noopener noreferrer">session IDs</a></li></ul></section>
+<section class="reading"><h4>Windows command line</h4><p>List your project directory, read the CSV in PowerShell and make a Windows build of your counter. Keep that file for stage 07.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands" target="_blank" rel="noopener noreferrer">Windows commands</a></li><li><a href="https://learn.microsoft.com/en-us/cpp/build/walkthrough-compile-a-c-program-on-the-command-line" target="_blank" rel="noopener noreferrer">Compile a C program</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> Pick a familiar application and identify a process, one of its threads, a handle and a loaded module. Explain what is visible in user mode.</p>
+        <details class="optional"><summary>Optional references and paid alternatives</summary><ul class="readings"><li><a href="https://trainsec.net/courses/windows-internals-day-1/" target="_blank" rel="noopener noreferrer">TrainSec · Windows Internals Day 1</a></li></ul></details>
+      </div>
+    </details>
+  </div></div></section>
+<section class="phase" id="detection-core" aria-labelledby="heading-detection-core">
+      <h2 id="heading-detection-core">Detection and analysis</h2>
+      <div class="phase-body"><div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="intro-detection-engineering" aria-label="Complete stage 07 · Introduction to Detection Engineering"></label>
+    <details class="topic" id="topic-intro-detection-engineering">
+      <summary><span class="ordinal">07</span><span><small>HTB 02 · 29 sections</small>Introduction to Detection Engineering</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Build a detection from a behavior and state exactly which fields it needs. Pause before section 9 for the first decompiler example.</p>
+        <a href="https://academy.hackthebox.com/course/preview/introduction-to-detection-engineering" target="_blank" rel="noopener noreferrer">Open HTB module 02</a>
+        <section class="reading"><h4>Sections 1–8</h4><p>Choose a behavior from the range. Write a detection hypothesis and identify where the necessary event is produced.</p><ul class="readings"><li><a href="https://sigmahq.io/docs/" target="_blank" rel="noopener noreferrer">Sigma rule documentation</a></li></ul></section>
+<section class="reading" id="topic-ost2-dbg1101"><h4>Before section 9 · PE and disassembly</h4><p>Open your own compiled counter in Ghidra or IDA Free. Locate a section, an imported function and a reference to a string. Follow one decision back to your source. For Ghidra, read Import Program, CodeBrowser Layout and Basic CodeBrowser Navigation.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/debug/pe-format" target="_blank" rel="noopener noreferrer">Microsoft · PE format</a></li><li><a href="https://ghidra.re/ghidra_docs/GhidraClass/Beginner/Introduction_to_Ghidra_Student_Guide.html" target="_blank" rel="noopener noreferrer">Ghidra beginner guide</a></li><li><a href="https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2%2BDbg1101_IntroIDA%2B2024_v1/about" target="_blank" rel="noopener noreferrer">OST2 Dbg1101 · IDA</a></li></ul></section>
+<section class="reading"><h4>Sections 9–27</h4><p>Compare static observations with runtime evidence. A function listed in a file does not prove it ran. Record what confirmed or contradicted your hypothesis.</p></section>
+<section class="reading"><h4>Before section 28 · First COM check</h4><p>Sketch a client, an object and an interface. Identify the caller and what would show the result of its request.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/com/com-objects-and-interfaces" target="_blank" rel="noopener noreferrer">COM objects and interfaces</a></li></ul></section>
+<section class="reading"><h4>Sections 28–29</h4><p>Finish the lessons and assessments. Tune your rule once and rerun all three tests. For a small example, compare the flagged reporter record from stage 02 with the editor record and the row missing its host.</p></section>
+        <p class="goal"><strong>Practice check</strong> Save a rule with a positive example, a harmless lookalike and a record missing a field. Explain all three outcomes and one remaining blind spot.</p>
+
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="htb-windbg" aria-label="Complete stage 08 · Introduction to Dynamic Analysis with WinDbg"></label>
+    <details class="topic" id="topic-htb-windbg">
+      <summary><span class="ordinal">08</span><span><small>HTB 03 · 15 sections</small>Introduction to Dynamic Analysis with WinDbg</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Use the Academy WinDbg exercises to connect a function call with its arguments, stack and result.</p>
+        <a href="https://academy.hackthebox.com/course/preview/introduction-to-dynamic-analysis-with-windbg" target="_blank" rel="noopener noreferrer">Open HTB module 03</a>
+        <section class="reading"><h4>Before section 8</h4><p>The lesson uses IDA. If you chose Ghidra earlier, practice finding a function, an import and a cross-reference in IDA Free with your own program.</p><ul class="readings"><li><a href="https://docs.hex-rays.com/user-guide/user-interface/menu-bar/view/open-subviews" target="_blank" rel="noopener noreferrer">IDA · Subviews essentials</a></li><li><a href="https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2%2BDbg1101_IntroIDA%2B2024_v1/about" target="_blank" rel="noopener noreferrer">Introductory IDA</a></li><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/getting-started-with-windows-debugging" target="_blank" rel="noopener noreferrer">Microsoft · Get started with Windows debugging</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> Explain an unfamiliar debugger stop without the walkthrough. Identify the thread, caller, arguments and result you can actually support.</p>
+
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="windows-system-programming" aria-label="Complete stage 09 · Windows processes, memory and APIs"></label>
+    <details class="topic" id="topic-windows-system-programming">
+      <summary><span class="ordinal">09</span><span><small>Study prep</small>Windows processes, memory and APIs</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Work through Day 2 and the selected Day 4 topics. Then test what you learned in a small Windows program.</p>
+
+        <section class="reading"><h4>Day 2 · Process Fundamentals</h4><p>Distinguish debugger records for a process and a thread.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/threads-and-processes#thread-and-process-data" target="_blank" rel="noopener noreferrer">Thread and Process Data</a></li></ul></section>
+<section class="reading"><h4>Process Creation and Termination</h4><p>Follow startup attributes, DLL linking and exit.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/procthread/creating-processes" target="_blank" rel="noopener noreferrer">process creation</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-startupinfoexw" target="_blank" rel="noopener noreferrer">process startup attributes</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/dlls/about-dynamic-link-libraries#types-of-dynamic-linking" target="_blank" rel="noopener noreferrer">Types of Dynamic Linking</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/procthread/terminating-a-process#how-processes-are-terminated" target="_blank" rel="noopener noreferrer">How Processes Are Terminated</a></li></ul></section>
+<section class="reading"><h4>Threads Fundamentals · Thread Scheduling</h4><p>Compare ready, running and waiting. Identify which thread owns a stack.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/procthread/thread-stack-size" target="_blank" rel="noopener noreferrer">Thread Stack Size</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/procthread/scheduling" target="_blank" rel="noopener noreferrer">Scheduling</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/procthread/context-switches" target="_blank" rel="noopener noreferrer">Context Switches</a></li></ul></section>
+<section class="reading"><h4>Day 4 · Memory Fundamentals</h4><p>Compare free, reserved and committed pages.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/memory/page-state" target="_blank" rel="noopener noreferrer">Page State table</a></li></ul></section>
+<section class="reading"><h4>Sharing and Protection</h4><p>Explain how a write can change what two processes share.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/memory/memory-protection" target="_blank" rel="noopener noreferrer">Memory Protection</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/memory/memory-protection#copy-on-write-protection" target="_blank" rel="noopener noreferrer">Copy-on-Write Protection</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/memory/memory-protection#loading-applications-and-dlls" target="_blank" rel="noopener noreferrer">Loading Applications and DLLs</a></li></ul></section>
+<section class="reading"><h4>Virtual Address Translation · Memory Mapped Files</h4><p>Use the address diagrams and the first paragraphs on page faults. Distinguish a file offset from a mapped address.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/virtual-address-spaces" target="_blank" rel="noopener noreferrer">Virtual Address Spaces</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/memory/working-set" target="_blank" rel="noopener noreferrer">Working Set</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping" target="_blank" rel="noopener noreferrer">File Mapping</a></li></ul></section>
+<section class="reading"><h4>Win32 practice</h4><p>Use your program to display its own process ID and read the CSV from stage 02. Compare a valid filename with a missing one. Check return values and close the file handle you own.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getcurrentprocessid" target="_blank" rel="noopener noreferrer">Current process ID</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/debug/last-error-code" target="_blank" rel="noopener noreferrer">Last-error code</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-closehandle" target="_blank" rel="noopener noreferrer">CloseHandle</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> Explain which operation succeeded, which failed, which resource your code owns and when that resource is released.</p>
+        <details class="optional"><summary>Optional references and paid alternatives</summary><ul class="readings"><li><a href="https://trainsec.net/courses/windows-internals-day-2/" target="_blank" rel="noopener noreferrer">TrainSec · Windows Internals Day 2</a></li><li><a href="https://trainsec.net/courses/windows-internals-day-4/" target="_blank" rel="noopener noreferrer">TrainSec · Windows Internals Day 4</a></li><li><a href="https://trainsec.net/courses/windows-system-programming-bundle/" target="_blank" rel="noopener noreferrer">TrainSec · Windows System Programming</a></li></ul></details>
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="process-injection" aria-label="Complete stage 10 · Process Injection Attacks and Detection"></label>
+    <details class="topic" id="topic-process-injection">
+      <summary><span class="ordinal">10</span><span><small>HTB 04 · 31 sections</small>Process Injection Attacks and Detection</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Use the Windows lab evidence to separate a capability in a file from an action performed by a running process.</p>
+        <a href="https://academy.hackthebox.com/course/preview/process-injection-attacks-and-detection" target="_blank" rel="noopener noreferrer">Open HTB module 04</a>
+        <section class="reading"><h4>Evidence check</h4><p>For one detection, explain which memory or process observation matters and which benign activity could resemble it.</p></section>
+        <p class="goal"><strong>Practice check</strong> Produce a timeline with the process identity, one corroborating record and one conclusion the records cannot establish.</p>
+
+      </div>
+    </details>
+  </div></div></section><figure class="manga-panel"><img src="https://i.pinimg.com/736x/a6/80/1c/a6801c177dd75370cd92a33e823fe53d.jpg" alt="A puzzled, sweating Killy glances sideways in a black-and-white BLAME! panel." width="736" height="451" loading="lazy" referrerpolicy="no-referrer"><figcaption>BLAME! / Tsutomu Nihei · <a href="https://www.pinterest.com/pin/1107111520935494274/" target="_blank" rel="noopener noreferrer">source</a></figcaption></figure>
+<section class="phase" id="linux-detection" aria-labelledby="heading-linux-detection">
+      <h2 id="heading-linux-detection">Linux and visibility</h2>
+      <div class="phase-body"><div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="linux-internals" aria-label="Complete stage 11 · Linux processes, GDB and memory"></label>
+    <details class="topic" id="topic-linux-internals">
+      <summary><span class="ordinal">11</span><span><small>Study prep</small>Linux processes, GDB and memory</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Use the free reading groups below in order, or the corresponding TrainSec Linux modules. Read the named sections and the opening description of each manual page.</p>
+
+        <section class="reading"><h4>2 · The Syscall Interface and ELF</h4><p>Distinguish a system call, an executable header and a dynamic linker.</p><ul class="readings"><li><a href="https://man7.org/linux/man-pages/man2/syscalls.2.html#DESCRIPTION" target="_blank" rel="noopener noreferrer">syscalls(2)</a></li><li><a href="https://man7.org/linux/man-pages/man5/elf.5.html#DESCRIPTION" target="_blank" rel="noopener noreferrer">elf(5)</a></li><li><a href="https://man7.org/linux/man-pages/man8/ld.so.8.html#DESCRIPTION" target="_blank" rel="noopener noreferrer">ld.so(8)</a></li></ul></section>
+<section class="reading"><h4>3 · Processes</h4><p>Follow process creation, execution and waiting. Find the process record in the sample.</p><ul class="readings"><li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf" target="_blank" rel="noopener noreferrer">OSTEP §§5.1–5.4</a></li><li><a href="https://docs.kernel.org/filesystems/proc.html#process-specific-subdirectories" target="_blank" rel="noopener noreferrer">§1.1 of the /proc guide</a></li></ul></section>
+<section class="reading"><h4>4 · File Descriptors and I/O</h4><p>Distinguish an open file from a mapped region. Check what is buffered.</p><ul class="readings"><li><a href="https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html#DESCRIPTION" target="_blank" rel="noopener noreferrer">file descriptors</a></li><li><a href="https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html#DESCRIPTION" target="_blank" rel="noopener noreferrer">memory maps</a></li><li><a href="https://man7.org/linux/man-pages/man3/stdio.3.html#DESCRIPTION" target="_blank" rel="noopener noreferrer">buffered I/O</a></li><li><a href="https://man7.org/linux/man-pages/man7/pipe.7.html#DESCRIPTION" target="_blank" rel="noopener noreferrer">pipes</a></li></ul></section>
+<section class="reading" id="topic-ost2-dbg1012"><h4>6 · GDB for Windows Debugger Users</h4><p>Read the sample session and the opening of §4.10. Compare the selected thread and stack with WinDbg.</p><ul class="readings"><li><a href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/Sample-Session.html" target="_blank" rel="noopener noreferrer">GDB §1 · A Sample Session</a></li><li><a href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/Threads.html" target="_blank" rel="noopener noreferrer">§4.10 · Multiple Threads</a></li></ul></section>
+<section class="reading"><h4>8 · Threads and Synchronization</h4><p>Explain what threads share and what a lock protects.</p><ul class="readings"><li><a href="https://man7.org/linux/man-pages/man7/pthreads.7.html#DESCRIPTION" target="_blank" rel="noopener noreferrer">pthreads(7)</a></li><li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-api.pdf" target="_blank" rel="noopener noreferrer">OSTEP §§27.3–27.4 · Locks and Condition Variables</a></li></ul></section>
+<section class="reading"><h4>9 · Memory Management</h4><p>Follow a file mapping and explain why a page might be absent from physical memory.</p><ul class="readings"><li><a href="https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer" target="_blank" rel="noopener noreferrer">Virtual Memory Primer</a></li><li><a href="https://man7.org/linux/man-pages/man2/mmap.2.html#DESCRIPTION" target="_blank" rel="noopener noreferrer">mmap(2)</a></li><li><a href="https://docs.kernel.org/admin-guide/mm/concepts.html#anonymous-memory" target="_blank" rel="noopener noreferrer">Anonymous Memory</a></li><li><a href="https://docs.kernel.org/admin-guide/mm/concepts.html#reclaim" target="_blank" rel="noopener noreferrer">Reclaim</a></li><li><a href="https://docs.kernel.org/admin-guide/mm/concepts.html#oom-killer" target="_blank" rel="noopener noreferrer">OOM Killer</a></li></ul></section>
+<section class="reading" id="topic-linux-buffer-overflows"><h4>Before module 05</h4><p>HTB recommends Stack-Based Buffer Overflows on Linux x86 as background. Check that you can distinguish local data, a call frame and a memory error in a report from your own program. Separate the observed failure from the suspected cause.</p><ul class="readings"><li><a href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/Backtrace.html" target="_blank" rel="noopener noreferrer">GDB §8.2 · Backtraces</a></li><li><a href="https://clang.llvm.org/docs/AddressSanitizer.html" target="_blank" rel="noopener noreferrer">AddressSanitizer · Reading reports</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> On a sample crash report, identify the current frame and its caller. Explain why a memory fault alone cannot tell you what caused it.</p>
+        <details class="optional"><summary>Optional references and paid alternatives</summary><ul class="readings"><li><a href="https://trainsec.net/courses/linux-internals-for-windows-professionals/" target="_blank" rel="noopener noreferrer">TrainSec · Linux Internals for Windows Professionals</a></li><li><a href="https://man7.org/tlpi/" target="_blank" rel="noopener noreferrer">The Linux Programming Interface · book</a></li></ul></details>
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="linux-injection" aria-label="Complete stage 12 · Linux Process Injections &amp; Detections"></label>
+    <details class="topic" id="topic-linux-injection">
+      <summary><span class="ordinal">12</span><span><small>HTB 05 · 20 sections</small>Linux Process Injections &amp; Detections</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Read the Linux evidence in the context of a specific process and point in time. Compare the executable on disk with its memory map.</p>
+        <a href="https://academy.hackthebox.com/course/preview/linux-process-injections--detections" target="_blank" rel="noopener noreferrer">Open HTB module 05</a>
+        <section class="reading"><h4>Check your evidence</h4><p>Track process identity across the case. Distinguish a missing field from a field with a recorded negative value.</p></section>
+        <p class="goal"><strong>Practice check</strong> Explain why a mapped region deserves attention, show a corroborating observation and identify a plausible benign explanation.</p>
+
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="low-level-detectability" aria-label="Complete stage 13 · Windows Low Level Detectability"></label>
+    <details class="topic" id="topic-low-level-detectability">
+      <summary><span class="ordinal">13</span><span><small>HTB 06 · 17 sections</small>Windows Low Level Detectability</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Return to Windows and trace one application action through the API, the sensor and the resulting event.</p>
+        <a href="https://academy.hackthebox.com/course/preview/windows-low-level-detectability" target="_blank" rel="noopener noreferrer">Open HTB module 06</a>
+
+        <p class="goal"><strong>Practice check</strong> Show where context was lost and what a second source could establish. Explain the difference between a failed operation and missing telemetry.</p>
+
+      </div>
+    </details>
+  </div></div></section>
+<section class="phase" id="windows-detection" aria-labelledby="heading-windows-detection">
+      <h2 id="heading-windows-detection">Identity and APIs</h2>
+      <div class="phase-body"><div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="windows-security" aria-label="Complete stage 14 · Windows security and access decisions"></label>
+    <details class="topic" id="topic-windows-security">
+      <summary><span class="ordinal">14</span><span><small>Study prep</small>Windows security and access decisions</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Use the security chapters of Windows Internals Day 5 now. Leave the I/O chapters until stage 22.</p>
+
+        <section class="reading"><h4>Security in Detail</h4><p>Read through Local Security Authority, then the UAC sign-in process. Separate authentication from authorization.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/windows-authentication-architecture" target="_blank" rel="noopener noreferrer">Windows Authentication Architecture</a></li><li><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works#sign-in-process" target="_blank" rel="noopener noreferrer">UAC · Sign-in process</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-model" target="_blank" rel="noopener noreferrer">Access Control Model</a></li></ul></section>
+<section class="reading"><h4>Securing Objects</h4><p>Identify the security identifier, token and privilege. Compare the security descriptor with the result of the access check.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/security-identifiers" target="_blank" rel="noopener noreferrer">SIDs</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens#access-token-contents" target="_blank" rel="noopener noreferrer">token contents</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/privileges" target="_blank" rel="noopener noreferrer">privileges</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptors" target="_blank" rel="noopener noreferrer">security descriptors</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object" target="_blank" rel="noopener noreferrer">How AccessCheck Works</a></li></ul></section>
+<section class="reading"><h4>Other Security Features</h4><p>Stop after the integrity labels section.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control" target="_blank" rel="noopener noreferrer">Mandatory Integrity Control</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control#integrity-labels" target="_blank" rel="noopener noreferrer">Integrity Labels</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> Given a sample access decision, identify the caller, target, requested right and outcome. Explain how an integrity policy can affect it.</p>
+        <details class="optional"><summary>Optional references and paid alternatives</summary><ul class="readings"><li><a href="https://trainsec.net/courses/windows-internals-day-5/" target="_blank" rel="noopener noreferrer">TrainSec · Windows Internals Day 5</a></li></ul></details>
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="token-manipulation" aria-label="Complete stage 15 · Detecting Access Token Manipulation Attacks"></label>
+    <details class="topic" id="topic-token-manipulation">
+      <summary><span class="ordinal">15</span><span><small>HTB 07 · 17 sections</small>Detecting Access Token Manipulation Attacks</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Compare identity evidence before and after one operation. Decide which identity the system actually evaluated.</p>
+        <a href="https://academy.hackthebox.com/course/preview/detecting-access-token-manipulation-attacks" target="_blank" rel="noopener noreferrer">Open HTB module 07</a>
+        <section class="reading"><h4>When the identity is unclear</h4><p>Compare a primary token with a thread impersonation token. Record what you observed and what remains unknown.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens" target="_blank" rel="noopener noreferrer">Microsoft · Access tokens</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> Show which account owned the process, which identity acted and which record supports your conclusion.</p>
+
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="api-monitoring" aria-label="Complete stage 16 · Windows API Monitoring and Hooking"></label>
+    <details class="topic" id="topic-api-monitoring">
+      <summary><span class="ordinal">16</span><span><small>HTB 08 · 12 sections</small>Windows API Monitoring and Hooking</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Compare what an API monitor records with what the operating system reports. Identify the request, return value and outcome separately.</p>
+        <a href="https://academy.hackthebox.com/course/preview/windows-api-monitoring-and-hooking" target="_blank" rel="noopener noreferrer">Open HTB module 08</a>
+        <section class="reading" id="topic-com-wmi"><h4>Before module 09 · COM</h4><p>Sketch a client, a component and an interface. Distinguish a class identifier from an interface identifier, then explain what activation means. Identify the caller separately from the component.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/com/com-clients-and-servers" target="_blank" rel="noopener noreferrer">COM clients and servers</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/com/com-objects-and-interfaces" target="_blank" rel="noopener noreferrer">COM objects and interfaces</a></li></ul></section>
+<section class="reading" id="topic-windows-privesc-foundation"><h4>Check the privilege context</h4><p>HTB recommends Windows Privilege Escalation as background. Given an access record, distinguish group membership, an enabled privilege and a permission on the target. State which evidence supports a change of authority.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/privileges" target="_blank" rel="noopener noreferrer">Privileges</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object" target="_blank" rel="noopener noreferrer">Access checks</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> Show two requests that look similar at entry but have different outcomes. Explain how that affects your detection.</p>
+
+      </div>
+    </details>
+  </div></div></section>
+<section class="phase" id="windows-tradecraft" aria-labelledby="heading-windows-tradecraft">
+      <h2 id="heading-windows-tradecraft">Windows investigations</h2>
+      <div class="phase-body"><div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="privesc-tradecraft" aria-label="Complete stage 17 · Privilege Escalation Tradecraft Analysis"></label>
+    <details class="topic" id="topic-privesc-tradecraft">
+      <summary><span class="ordinal">17</span><span><small>HTB 09 · 24 sections</small>Privilege Escalation Tradecraft Analysis</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Compare the security context at the beginning and end of a Windows investigation. Reconcile token evidence with the observed result.</p>
+        <a href="https://academy.hackthebox.com/course/preview/privilege-escalation-tradecraft-analysis" target="_blank" rel="noopener noreferrer">Open HTB module 09</a>
+
+        <p class="goal"><strong>Practice check</strong> Write a finding that distinguishes a request for more access from a confirmed change. Name the record that supports it.</p>
+
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="persistence-tradecraft" aria-label="Complete stage 18 · Persistence Tradecraft Analysis"></label>
+    <details class="topic" id="topic-persistence-tradecraft">
+      <summary><span class="ordinal">18</span><span><small>HTB 10 · 18 sections</small>Persistence Tradecraft Analysis</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Build a timeline that separates a change in configuration, the next launch and the observed outcome. Include a legitimate maintenance case.</p>
+        <a href="https://academy.hackthebox.com/course/preview/persistence-tradecraft-analysis" target="_blank" rel="noopener noreferrer">Open HTB module 10</a>
+        <section class="reading"><h4>Before module 11 · PowerShell and WMI</h4><p>Select two properties from an object before formatting it. In a WMI audit example, identify the namespace, provider and client. Correlate operation IDs, then decide whether a completion event exists.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/03-discovering-objects" target="_blank" rel="noopener noreferrer">PowerShell objects</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/wmisdk/wmi-architecture" target="_blank" rel="noopener noreferrer">WMI architecture</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/wmisdk/tracing-wmi-activity" target="_blank" rel="noopener noreferrer">Tracing WMI activity</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> Demonstrate how you would distinguish a configured item from one that actually ran.</p>
+
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="wmi-tradecraft" aria-label="Complete stage 19 · WMI Tradecraft Analysis"></label>
+    <details class="topic" id="topic-wmi-tradecraft">
+      <summary><span class="ordinal">19</span><span><small>HTB 11 · 12 sections</small>WMI Tradecraft Analysis</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Trace a management request from the client to the provider. Compare normal administration with the activity under review.</p>
+        <a href="https://academy.hackthebox.com/course/preview/wmi-tradecraft-analysis" target="_blank" rel="noopener noreferrer">Open HTB module 11</a>
+        <section class="reading" id="topic-active-directory-foundation"><h4>Before module 12 · Domain identity</h4><p>HTB recommends Active Directory Enumeration &amp; Attacks as background. Draw the account domain, resource domain and direction of trust. Explain what a successful sign-in proves and which separate record would show access to a resource.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-the-active-directory-logical-model" target="_blank" rel="noopener noreferrer">AD logical model</a></li><li><a href="https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/windows-authentication-concepts" target="_blank" rel="noopener noreferrer">Authentication and domain trusts</a></li><li><a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/access-control" target="_blank" rel="noopener noreferrer">Permissions and inheritance</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> Explain the purpose of a WMI event subscription, identify the records supporting attribution and document one uncertainty.</p>
+
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="credential-access-tradecraft" aria-label="Complete stage 20 · Credential Access Tradecraft Analysis"></label>
+    <details class="topic" id="topic-credential-access-tradecraft">
+      <summary><span class="ordinal">20</span><span><small>HTB 12 · 21 sections</small>Credential Access Tradecraft Analysis</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Correlate domain and endpoint records. Separate validation, creation of a session and access to a resource.</p>
+        <a href="https://academy.hackthebox.com/course/preview/credential-access-tradecraft-analysis" target="_blank" rel="noopener noreferrer">Open HTB module 12</a>
+        <section class="reading"><h4>Check the timeline</h4><p>Normalize timestamps and account identifiers before correlating events. Include one explanation for an expected record being absent.</p></section>
+        <p class="goal"><strong>Practice check</strong> Write the strongest conclusion supported by the evidence, then identify which additional event would change your assessment.</p>
+
+      </div>
+    </details>
+  </div></div></section>
+<section class="phase" id="windows-kernel" aria-labelledby="heading-windows-kernel">
+      <h2 id="heading-windows-kernel">Kernel telemetry</h2>
+      <div class="phase-body"><div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="kernel-mechanisms" aria-label="Complete stage 21 · Windows kernel mechanisms"></label>
+    <details class="topic" id="topic-kernel-mechanisms">
+      <summary><span class="ordinal">21</span><span><small>Study prep</small>Windows kernel mechanisms</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Use the selected Day 3 chapters to connect a kernel observation to a searchable event.</p>
+
+        <section class="reading"><h4>Interrupts · Exceptions</h4><p>Distinguish interrupt delivery, interrupt request levels, deferred work and exception handling.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/introduction-to-interrupt-service-routines" target="_blank" rel="noopener noreferrer">Interrupt Service Routines</a></li><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/managing-hardware-priorities" target="_blank" rel="noopener noreferrer">Managing Hardware Priorities</a></li><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/introduction-to-dpcs" target="_blank" rel="noopener noreferrer">Introduction to DPCs</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/debug/structured-exception-handling" target="_blank" rel="noopener noreferrer">Structured Exception Handling</a></li></ul></section>
+<section class="reading"><h4>Object Management · Synchronization</h4><p>Compare an object with a handle. Read the event, mutex and semaphore rows in the synchronization table.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/windows-kernel-mode-object-manager" target="_blank" rel="noopener noreferrer">Object Manager</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/sync/about-synchronization" target="_blank" rel="noopener noreferrer">About Synchronization</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/sync/synchronization-objects" target="_blank" rel="noopener noreferrer">Synchronization Objects</a></li></ul></section>
+<section class="reading"><h4>More Mechanisms · ETW</h4><p>Read the controller, provider, consumer and missing events sections.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing" target="_blank" rel="noopener noreferrer">About Event Tracing</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing#controllers" target="_blank" rel="noopener noreferrer">Controllers</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing#providers" target="_blank" rel="noopener noreferrer">Providers</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing#consumers" target="_blank" rel="noopener noreferrer">Consumers</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing#missing-events" target="_blank" rel="noopener noreferrer">Missing Events</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> Draw the path from provider to consumer. Give one collection failure and one query mistake that could hide a real event.</p>
+        <details class="optional"><summary>Optional references and paid alternatives</summary><ul class="readings"><li><a href="https://trainsec.net/courses/windows-internals-day-3/" target="_blank" rel="noopener noreferrer">TrainSec · Windows Internals Day 3</a></li></ul></details>
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="windows-io" aria-label="Complete stage 22 · Windows I/O and drivers"></label>
+    <details class="topic" id="topic-windows-io">
+      <summary><span class="ordinal">22</span><span><small>Study prep</small>Windows I/O and drivers</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Return to the remaining Day 5 chapters. Follow a normal file read from request to completion.</p>
+
+        <section class="reading"><h4>I/O System Basics</h4><p>Identify the I/O manager and driver roles.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/overview-of-the-windows-i-o-model" target="_blank" rel="noopener noreferrer">Overview of the Windows I/O Model</a></li><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/what-is-a-driver-" target="_blank" rel="noopener noreferrer">What is a Driver?</a></li></ul></section>
+<section class="reading"><h4>I/O Request Packets</h4><p>Follow the IRP diagram, then read how the packet carries the request.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/i-o-request-packets" target="_blank" rel="noopener noreferrer">I/O Request Packets</a></li><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/i-o-request-packets#passing-an-irp-down-the-device-stack" target="_blank" rel="noopener noreferrer">Passing an IRP Down the Device Stack</a></li><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/i-o-request-packets#irps-are-self-contained" target="_blank" rel="noopener noreferrer">IRPs Are Self-Contained</a></li></ul></section>
+<section class="reading"><h4>Devices and Drivers</h4><p>Compare file, device and driver objects. Explain why an initial response may precede completion.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/supporting-asynchronous-i-o" target="_blank" rel="noopener noreferrer">Supporting Asynchronous I/O</a></li><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/object-based" target="_blank" rel="noopener noreferrer">Object-Based</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> Draw the request through the device stack. Point to the evidence that would prove completion, especially for asynchronous I/O.</p>
+        <details class="optional"><summary>Optional references and paid alternatives</summary><ul class="readings"><li><a href="https://trainsec.net/courses/windows-internals-day-5/" target="_blank" rel="noopener noreferrer">TrainSec · Windows Internals Day 5</a></li></ul></details>
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="kernel-telemetry" aria-label="Complete stage 23 · Windows Kernel Telemetry &amp; Detection Techniques"></label>
+    <details class="topic" id="topic-kernel-telemetry">
+      <summary><span class="ordinal">23</span><span><small>HTB 13 · 25 sections</small>Windows Kernel Telemetry &amp; Detection Techniques</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Reconcile two observations of the same event. Check the event version, provider, collection settings, decoding and query assumptions.</p>
+        <a href="https://academy.hackthebox.com/course/preview/windows-kernel-telemetry--detection-techniques" target="_blank" rel="noopener noreferrer">Open HTB module 13</a>
+        <section class="reading"><h4>Before leaving Academy</h4><p>Check the path dashboard for all 13 modules and their required exercises and assessments.</p><ul class="readings"><li><a href="https://academy.hackthebox.com/path/preview/detection-engineer" target="_blank" rel="noopener noreferrer">Official Detection Engineer path</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> Explain one visibility limit and demonstrate how you validated it. Save a finding another analyst can reproduce.</p>
+
+      </div>
+    </details>
+  </div></div></section>
+<section class="phase" id="certification" aria-labelledby="heading-certification">
+      <h2 id="heading-certification">Rehearsal and exam</h2>
+      <div class="phase-body"><div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="mock-report" aria-label="Complete stage 24 · Investigate an unfamiliar case"></label>
+    <details class="topic" id="topic-mock-report">
+      <summary><span class="ordinal">24</span><span><small>Practice</small>Investigate an unfamiliar case</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Choose one authorized practice case you have never seen. This two-session rehearsal is a study exercise. HTB’s actual exam uses a different clock.</p>
+
+        <section class="reading"><h4>Session 1 · Five hours</h4><p>Write down the scope and questions before reviewing the evidence. Build a timeline, map behaviors to ATT&amp;CK and record your sources. Begin the report as you investigate.</p><ul class="readings"><li><a href="https://help.hackthebox.com/en/articles/8570249-how-to-play-sherlocks" target="_blank" rel="noopener noreferrer">HTB Sherlocks overview</a></li><li><a href="https://attack.mitre.org/matrices/enterprise/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK</a></li></ul></section>
+<section class="reading"><h4>Session 2 · Five hours</h4><p>Test one detection with a match, a benign lookalike and a missing field. Record expected and actual outcomes. Tune once, rerun and document the remaining limits. Save your report before the timer runs out and before reading a solution.</p></section>
+<section class="reading"><h4>Readiness check</h4><p>For each finding include scope, event time, evidence, reasoning, detection opportunity and recommended action. Check the current HTB instructions, voucher expiry and exam dates.</p><ul class="readings"><li><a href="https://academy.hackthebox.com/preview/certifications/htb-certified-detection-engineering-principal" target="_blank" rel="noopener noreferrer">HTB assessment criteria</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> Another analyst can reproduce the findings and distinguish direct evidence from inference. If they cannot, revise your weakest finding and repeat the check.</p>
+
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="official-path" aria-label="Complete stage 25 · CDEP exam and professional report"></label>
+    <details class="topic" id="topic-official-path">
+      <summary><span class="ordinal">25</span><span><small>Certification</small>CDEP exam and professional report</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">HTB requires 100% completion of the Detection Engineer path and a valid exam voucher. Check Academy for the current terms before entering.</p>
+
+        <section class="reading"><h4>Enter the exam</h4><p>Read the letter of engagement, record the exact deadline and use the provided template. Document evidence and detection opportunities from the start.</p></section>
+<section class="reading"><h4>One ten-day window</h4><p>The practical work and report upload share the same ten days from exam entry. Passing requires enough points and a professional report. Missing the report deadline forfeits the retake.</p></section>
+<section class="reading"><h4>Results and retake</h4><p>HTB allows up to 20 business days for grading. If eligible, start the retake within 14 days of receiving feedback. The retake has its own ten-day window.</p><ul class="readings"><li><a href="https://academy.hackthebox.com/preview/certifications/htb-certified-detection-engineering-principal" target="_blank" rel="noopener noreferrer">Official CDEP exam rules</a></li><li><a href="https://help.hackthebox.com/en/articles/12741732-academy-certifications" target="_blank" rel="noopener noreferrer">HTB · Academy certifications</a></li></ul></section>
+        <p class="goal"><strong>Practice check</strong> Save confirmation of the upload and check Exam History for the official result.</p>
+
+      </div>
+    </details>
+  </div></div></section>
+      <section class="phase" id="extra-help"><h2>Extra help</h2><div class="phase-body"><details class="topic guide"><summary>Optional deeper study<span class="topic-chevron" aria-hidden="true">+</span></summary><section class="reading" id="topic-ost2-arch2001"><h4>Operating systems and hardware boundaries</h4><p>Use these for address translation or the boundary between an application and the operating system.</p><ul class="readings"><li><a href="https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2%2BArch2001_x86-64_OS_Internals%2B2024_v1/about" target="_blank" rel="noopener noreferrer">Arch2001 — x86-64 OS Internals · free</a></li><li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener noreferrer">Operating Systems · Three Easy Pieces · free online book</a></li></ul></section><section class="reading" id="topic-ost2-arch2821"><h4>Kernel internals and debugging</h4><p>Choose one reference if your debugger view of an object still differs from the diagram.</p><ul class="readings"><li><a href="https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2%2BDbg2011_WinDbg2%2B2021_v1/about" target="_blank" rel="noopener noreferrer">Dbg2011 — Intermediate WinDbg · free</a></li><li><a href="https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2%2BDbg3011_WinDbg3%2B2023_v1/about" target="_blank" rel="noopener noreferrer">Dbg3011 — Advanced WinDbg · free</a></li><li><a href="https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2%2BArch2821_Windows_Kernel_Internals_2%2B2023_v1/about" target="_blank" rel="noopener noreferrer">Arch2821 — Windows Kernel Internals 2 · free</a></li><li><a href="https://learn.microsoft.com/en-us/sysinternals/resources/windows-internals" target="_blank" rel="noopener noreferrer">Windows Internals · Parts 1 and 2 · book</a></li></ul></section><section class="reading" id="topic-extra-tools"><h4>Debugger help and deeper specialization</h4><p>Choose one debugger guide when its interface gets in the way. The broader internals courses are optional.</p><ul class="readings"><li><a href="https://trainsec.net/courses/windows-internals-bundle/" target="_blank" rel="noopener noreferrer">TrainSec · Windows Internals Bundle · paid</a></li><li><a href="https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2%2BDbg1011_WinDbg1%2B2024_v1/about" target="_blank" rel="noopener noreferrer">Dbg1011 — Introductory WinDbg · free</a></li><li><a href="https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2%2BDbg2011_WinDbg2%2B2021_v1/about" target="_blank" rel="noopener noreferrer">Dbg2011 — Intermediate WinDbg · free</a></li><li><a href="https://p.ost2.fyi/courses/course-v1:OpenSecurityTraining2%2BDbg1102_IntroGhidra%2B2024_v2/about" target="_blank" rel="noopener noreferrer">Dbg1102 — Introductory Ghidra · free</a></li><li><a href="https://trainsec.net/courses/edr-internals-research-development/" target="_blank" rel="noopener noreferrer">TrainSec · EDR Internals: Research &amp; Development · paid</a></li></ul></section><section class="reading" id="topic-forensic-depth"><h4>Endpoint and memory forensics</h4><p>Use a relevant endpoint or memory reference to check a claim in your case report.</p><ul class="readings"><li><a href="https://www.youtube.com/@13Cubed" target="_blank" rel="noopener noreferrer">13Cubed · free videos</a></li><li><a href="https://training.13cubed.com/investigating-windows-endpoints" target="_blank" rel="noopener noreferrer">13Cubed · Investigating Windows Endpoints · paid</a></li><li><a href="https://training.13cubed.com/investigating-windows-memory" target="_blank" rel="noopener noreferrer">13Cubed · Investigating Windows Memory · paid</a></li><li><a href="https://www.wiley-vch.de/en/areas-interest/computing-computer-sciences/the-art-of-memory-forensics-978-1-118-82509-9" target="_blank" rel="noopener noreferrer">The Art of Memory Forensics · book</a></li></ul></section><section class="reading"><h4>Additional references</h4><p>Open a reference only when it answers a specific question.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/sysinternals/resources/windows-internals" target="_blank" rel="noopener noreferrer">Windows Internals · Parts 1 and 2</a></li><li><a href="https://scorpiosoftware.net/books/" target="_blank" rel="noopener noreferrer">Windows 10 System Programming · Pavel Yosifovich</a></li><li><a href="https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns" target="_blank" rel="noopener noreferrer">Microsoft · Autoruns</a></li></ul></section></details></div></section>
     </section>
     <footer class="page-footer">
-      <div class="footer-links"><a href="roadmap.md" download>Markdown</a><a href="https://github.com/theFinalFlex/road-to-detection-engineering" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      <p>Reviewed October 12, 2026.</p>
+      <div class="footer-links"><a href="roadmap.md" download>Markdown</a><a href="https://github.com/killandysec/road-to-detection-engineering" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      <p>Reviewed December 19, 2026.</p>
       <p class="art-credit">BLAME! / Tsutomu Nihei · <a href="https://www.pinterest.com/pin/59180182590489000/" target="_blank" rel="noopener noreferrer">artwork</a></p>
     </footer>
   </main>

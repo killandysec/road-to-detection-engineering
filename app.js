@@ -1,31 +1,51 @@
 (() => {
   'use strict';
-  const roadmap = window.ROADMAP;
-  if (!roadmap?.phases) return;
-  const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+  const key = 'deathdiaries.cdep.v2.completed';
+  const checks = [...document.querySelectorAll('[data-stage]')];
+  const meter = document.querySelector('.meter');
+  const info = document.querySelector('.storage');
+  const resume = document.getElementById('resume');
+  let saved = [];
+  let remember = true;
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+    if (Array.isArray(parsed)) saved = parsed;
+  } catch { remember = false; }
 
-  function resourcesHTML(topic) {
-    return [['free', 'Free'], ['paid', 'Paid'], ['book', 'Books']].map(([type, label]) => {
-      const resources = topic.resources.filter(resource => resource.type === type);
-      if (!resources.length) return '';
-      return `<section class="resource-group" aria-label="${label}"><h4>${label}</h4><ul>${resources.map(resource => `<li><a href="${escape(resource.url)}" target="_blank" rel="noopener noreferrer">${escape(resource.label)}<span class="sr-only"> (opens in a new tab)</span></a><p>${escape(resource.note)}</p></li>`).join('')}</ul></section>`;
-    }).join('');
+  function update(save) {
+    const done = checks.filter(el => el.checked).map(el => el.dataset.stage);
+    if (remember && save) {
+      try { localStorage.setItem(key, JSON.stringify(done)); }
+      catch { remember = false; }
+    }
+    if (!remember) info.textContent = 'Browser storage is unavailable. Progress lasts until you close or refresh this page.';
+    const next = checks.findIndex(el => !el.checked);
+    const number = String(next + 1).padStart(2, '0');
+    resume.textContent = next === -1 ? 'Review the exam' : (done.length ? 'Continue at stage ' : 'Start at stage ') + number;
+    resume.href = '#topic-' + (next === -1 ? 'official-path' : checks[next].dataset.stage);
+    meter.querySelector('output').textContent = done.length + ' / ' + checks.length + ' stages';
+    meter.querySelector('progress').value = done.length;
   }
-
-  function topicHTML(topic) {
-    const context = [];
-    if (topic.platform === 'windows') context.push('Windows');
-    if (topic.platform === 'linux') context.push('Linux');
-    if (topic.htbModule) context.push('HTB Academy');
-    if (topic.pathNumber) context.push(`Path module ${topic.pathNumber} / 13`);
-    if (topic.requirement) context.push(topic.requirement);
-    return `<details class="topic" id="topic-${escape(topic.id)}"><summary><span>${escape(topic.title)}</span><span class="topic-chevron" aria-hidden="true">+</span></summary><div class="topic-content">${context.length ? `<p class="topic-context">${context.join(' / ')}</p>` : ''}<p class="topic-summary">${escape(topic.summary)}</p>${topic.goal ? `<p class="topic-goal">${escape(topic.goal)}</p>` : ''}<ul class="topic-notes">${topic.details.map(detail => `<li>${escape(detail)}</li>`).join('')}</ul><div class="resources-by-type">${resourcesHTML(topic)}</div></div></details>`;
+  for (const el of checks) {
+    el.checked = saved.includes(el.dataset.stage);
+    el.parentElement.hidden = false;
+    el.addEventListener('change', () => update(true));
   }
+  meter.hidden = info.hidden = false;
+  update(false);
 
-  const reaction = '<figure class="manga-panel"><img src="https://i.pinimg.com/736x/a6/80/1c/a6801c177dd75370cd92a33e823fe53d.jpg" alt="A puzzled, sweating Killy glances sideways in a black-and-white BLAME! panel." width="736" height="451" loading="lazy" referrerpolicy="no-referrer"><figcaption>BLAME! / Tsutomu Nihei · <a href="https://www.pinterest.com/pin/1107111520935494274/" target="_blank" rel="noopener noreferrer">source</a></figcaption></figure>';
-  document.getElementById('roadmap-content').innerHTML = roadmap.phases.map(phase => `<section class="phase" id="${escape(phase.id)}" aria-labelledby="heading-${escape(phase.id)}"><h2 id="heading-${escape(phase.id)}">${escape(phase.title)}</h2><div class="phase-body">${phase.steps.map(topicHTML).join('')}</div></section>${phase.id === 'detection-core' ? reaction : ''}`).join('') + `<section class="phase" id="extra-help"><h2>Extra help</h2><div class="phase-body"><details class="topic"><summary>Extra help and deeper study<span class="topic-chevron" aria-hidden="true">+</span></summary><div class="topic-content">${roadmap.extra.map(topicHTML).join('')}</div></details></div></section>`;
-  const topics = Object.fromEntries(roadmap.phases.flatMap(p => p.steps).map(s => [s.id, s]));
-  document.getElementById('official-order').innerHTML = roadmap.officialOrder.map(id => `<li><a href="#topic-${escape(id)}">${escape(topics[id].title)}</a></li>`).join('');
-  function revealHash() { const topic = document.getElementById(location.hash.slice(1)); if (topic?.tagName === 'DETAILS') { topic.open = true; let parent = topic.parentElement; while(parent) {if(parent.tagName === 'DETAILS') parent.open = true; parent = parent.parentElement;} } }
-  addEventListener('hashchange', revealHash); revealHash();
+  function reveal() {
+    const node = document.getElementById(location.hash.slice(1));
+    if (!node) return;
+    for (let p = node; p; p = p.parentElement) {
+      if (p.tagName === 'DETAILS') p.open = true;
+    }
+    node.scrollIntoView({block: 'start'});
+  }
+  document.addEventListener('click', event => {
+    const a = event.target.closest('a[href^="#"]');
+    if (a && a.hash === location.hash) reveal();
+  });
+  window.addEventListener('hashchange', reveal);
+  reveal();
 })();

@@ -1,18 +1,24 @@
 # Road to HTB CDEP
 
-A DE&TH DIARIES guide to HTB Certified Detection Engineering Principal.
+A field guide from DE&TH DIARIES for analysts working toward Hack The Box Certified Detection Engineering Principal.
 
-- [Blog](https://deathdiaries.com/blogs/road-to-htb-cdep/)
-- [GitHub Pages](https://thefinalflex.github.io/road-to-detection-engineering/)
+[Read the guide](https://killandysec.github.io/road-to-detection-engineering/) · [Open the Markdown checklist](roadmap.md) · [DE&TH DIARIES](https://deathdiaries.com/blogs/road-to-htb-cdep/) · [What changed](CHANGELOG.md)
 
-The main roadmap follows the official 13-module HTB path order. Core foundations come first; targeted preparation sits beside the modules that use it. Extra help and deeper study is optional. External courses and CDSA are not certification eligibility requirements.
+## How to use it
 
-Verified October 12, 2026 against the official Academy path, certification page, and help articles linked in the guide. Eligibility requires 100% relevant path completion and a valid voucher; CDEP has a 10-day exam window. The published 75 study days means 600 hours, not calendar days.
+1. Start with the Purple introduction and the range. Check your existing Academy progress first.
+2. Work through the 25 stages in order. If you can demonstrate a skill, skip that review. Complete every official module and assessment in Academy.
+3. Use the short exercises to decide how much outside study you need. The sample CSV in stage 02 is invented and can be reused for the C and detection exercises.
+4. Practice on an unfamiliar case and finish a report under a time limit before entering the exam.
 
-## Content and preview
+The page saves completed stage IDs locally in the current browser. Each site and browser has its own copy. Clearing site data removes it. Nothing syncs to HTB. The Markdown file has an independent checklist.
 
-Edit `data.js`, then run `node generate-markdown.cjs` to update `roadmap.md`. Preserve topic IDs for existing links. The page is static: serve this folder with `python3 -m http.server 8000`. No package installation or build is needed. GitHub Pages publishes `main` from the repository root.
+The [official path](https://academy.hackthebox.com/path/preview/detection-engineer) covers 13 modules and 250 sections. Check the [exam rules](https://academy.hackthebox.com/preview/certifications/htb-certified-detection-engineering-principal) before booking. The prerequisites, practice case and schedule here are independent study recommendations except where explicitly identified as HTB requirements.
 
-The deathdiaries.com blog uses the same content and assets, with its own canonical URL. Sync the page files there after content updates.
+## Maintain the guide
 
-The minimalist page uses native expandable topics, the original DE&TH wordmark, Oxanium headings, the site’s purple palette and industrial cyberpunk art, and credited BLAME! architecture and reaction artwork. It has no accounts, analytics, or progress tracking. Training links open on provider sites; course content and answers are not copied.
+Edit the structured content in `data.js`, preserve existing topic IDs and run `node generate-markdown.cjs` to rebuild both `index.html` and `roadmap.md`. The generator checks module order, section counts and internal links. No packages are required. The page works without JavaScript. Progress and resume controls use `app.js`.
+
+Preview with `python3 -m http.server 8000 --bind 127.0.0.1` from this directory. GitHub Pages uses the repository root. Keep the DE&TH DIARIES copy in sync with the source, styles, browser script and generator. The two editions have distinct canonical URLs.
+
+The page keeps the DE&TH wordmark and purple industrial artwork. Credits for the BLAME! panels by Tsutomu Nihei are linked on the page. HTB course content and lab answers remain on Academy.
