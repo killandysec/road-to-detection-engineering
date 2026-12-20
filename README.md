@@ -7,9 +7,15 @@ A field guide from DE&TH DIARIES for analysts working toward Hack The Box Certif
 ## How to use it
 
 1. Start with the Purple introduction and the range. Check your existing Academy progress first.
-2. Work through the 25 stages in order. If you can demonstrate a skill, skip that review. Complete every official module and assessment in Academy.
+2. Work through the 28 stages in order. Finish the full Academy modules at stages 12, 18 and 22 before CDEP 05, 09 and 12 respectively. Check them off at 100% completion.
 3. Use the short exercises to decide how much outside study you need. The sample CSV in stage 02 is invented and can be reused for the C and detection exercises.
 4. Practice on an unfamiliar case and finish a report under a time limit before entering the exam.
+
+## Time budget
+
+The three full prep modules add 82 sections and an estimated 95 hours. With five hours of study every day, budget **259–319 days** through the mock report (1,295–1,595 hours). From January 4, 2027, that puts the midpoint on October 19. Reserve the exam and grading time separately. The [Academy estimates](https://help.hackthebox.com/en/articles/12741910-academy-modules-paths) cover the HTB coursework. The full schedule is my planning range.
+
+## Progress
 
 The page saves completed stage IDs locally in the current browser. Each site and browser has its own copy. Clearing site data removes it. Nothing syncs to HTB. The Markdown file has an independent checklist.
 

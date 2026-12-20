@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080709">
-  <meta name="description" content="A 25-stage guide to HTB Certified Detection Engineering Principal. Work through all 13 modules in order, with free readings and practical checks before you need each skill.">
+  <meta name="description" content="A 28-stage study plan for HTB Certified Detection Engineering Principal. Follow all 13 path modules in order, with three full HTB prep modules, free readings and a timed practice report.">
   <meta property="og:title" content="Road to HTB CDEP">
-  <meta property="og:description" content="A 25-stage guide to HTB Certified Detection Engineering Principal. Work through all 13 modules in order, with free readings and practical checks before you need each skill.">
+  <meta property="og:description" content="A 28-stage study plan for HTB Certified Detection Engineering Principal. Follow all 13 path modules in order, with three full HTB prep modules, free readings and a timed practice report.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Road to HTB CDEP · DE&amp;TH DIARIES">
-  <meta name="twitter:description" content="A 25-stage guide to HTB Certified Detection Engineering Principal. Work through all 13 modules in order, with free readings and practical checks before you need each skill.">
+  <meta name="twitter:description" content="A 28-stage study plan for HTB Certified Detection Engineering Principal. Follow all 13 path modules in order, with three full HTB prep modules, free readings and a timed practice report.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://killandysec.github.io/road-to-detection-engineering/">
   <link rel="canonical" href="https://killandysec.github.io/road-to-detection-engineering/">
@@ -27,15 +27,15 @@
       <figure class="architecture"><img class="cyber-industrial" src="cyber-industrial.webp" alt="Industrial towers and dense cables, in the purple DE&amp;TH DIARIES palette" width="736" height="1308" fetchpriority="high"><img class="blame-architecture" src="https://i.pinimg.com/originals/76/86/8b/76868b0a032dbe0d4eab1f9badb4a2e5.jpg" alt="Industrial architecture and narrow bridges from BLAME! by Tsutomu Nihei" referrerpolicy="no-referrer" width="900" height="900"></figure>
     </header>
     <div class="guide-intro">
-      <div class="edition">Edition 2.0 · December 19, 2026</div>
-      <p class="lead">A 25-stage guide to HTB Certified Detection Engineering Principal. Work through all 13 modules in order, with free readings and practical checks before you need each skill.</p>
-      <p>Try the practice check first. If you can already do it, skip the review. Complete every HTB path module and its assessments in Academy.</p>
+      <div class="edition">Edition 2.1 · December 19, 2026</div>
+      <p class="lead">A 28-stage study plan for HTB Certified Detection Engineering Principal. Follow all 13 path modules in order, with three full HTB prep modules, free readings and a timed practice report.</p>
+      <p>Work on one stage at a time. Skip a review if you already know the material. Finish each full prep module and each path module at 100% in Academy.</p>
       <nav class="links"><a href="#topic-purple-intro" id="resume">Start at stage 01</a><a href="roadmap.md" download>Download Markdown</a></nav>
-      <div class="meter" hidden><progress value="0" max="25" aria-label="Completed stages"></progress><output aria-live="polite"></output></div>
+      <div class="meter" hidden><progress value="0" max="28" aria-label="Completed stages"></progress><output aria-live="polite"></output></div>
       <div class="storage" hidden>Progress stays in this browser. Academy tracks certification credit.</div>
-      <details class="topic guide" id="changes"><summary>What changed in 2.0<span class="topic-chevron" aria-hidden="true">+</span></summary><ul><li>The range comes first, after the required Purple introduction. The opening check helps experienced analysts decide what to skip.</li><li>Prepare for the first decompiler example in module 02. Follow a small program you compiled before looking at unfamiliar code.</li><li>Three recommendations from the original guide now have practice checks before modules 05, 09 and 12. They cover crash evidence, Windows privileges and domain trust.</li><li>Use the free Windows and Linux readings in sequence. Each group identifies the corresponding TrainSec chapters for readers who already own them.</li><li>Finish with an unfamiliar case, a tested detection and a report another analyst can reproduce.</li><li>Check off stages in the browser and resume at the first unfinished one. The Markdown edition has its own checklist.</li></ul></details>
-      <details class="topic guide" id="path"><summary>Official HTB path · 13 modules<span class="topic-chevron" aria-hidden="true">+</span></summary><p>The Purple introduction is required for the range. The other prep stages are study recommendations. The free readings cover selected concepts. HTB labs and TrainSec videos require separate access.</p><ol id="official-order"><li><a href="#topic-detection-range">Detection &amp; OpSec Cyber Range</a></li><li><a href="#topic-intro-detection-engineering">Introduction to Detection Engineering</a></li><li><a href="#topic-htb-windbg">Introduction to Dynamic Analysis with WinDbg</a></li><li><a href="#topic-process-injection">Process Injection Attacks and Detection</a></li><li><a href="#topic-linux-injection">Linux Process Injections &amp; Detections</a></li><li><a href="#topic-low-level-detectability">Windows Low Level Detectability</a></li><li><a href="#topic-token-manipulation">Detecting Access Token Manipulation Attacks</a></li><li><a href="#topic-api-monitoring">Windows API Monitoring and Hooking</a></li><li><a href="#topic-privesc-tradecraft">Privilege Escalation Tradecraft Analysis</a></li><li><a href="#topic-persistence-tradecraft">Persistence Tradecraft Analysis</a></li><li><a href="#topic-wmi-tradecraft">WMI Tradecraft Analysis</a></li><li><a href="#topic-credential-access-tradecraft">Credential Access Tradecraft Analysis</a></li><li><a href="#topic-kernel-telemetry">Windows Kernel Telemetry &amp; Detection Techniques</a></li></ol><ul class="readings"><li><a href="https://academy.hackthebox.com/path/preview/detection-engineer" target="_blank" rel="noopener noreferrer">Official path</a></li><li><a href="https://academy.hackthebox.com/preview/certifications/htb-certified-detection-engineering-principal" target="_blank" rel="noopener noreferrer">Exam rules</a></li><li><a href="https://help.hackthebox.com/en/articles/12741910-academy-modules-paths" target="_blank" rel="noopener noreferrer">HTB study estimates</a></li></ul></details>
-      <details class="topic guide" id="pace"><summary>Planning a five-hour study day<span class="topic-chevron" aria-hidden="true">+</span></summary><p>HTB estimates 600 hours for the path alone. My planning range is 1,200–1,500 hours including foundations, labs, review and the mock report. Your experience will change that estimate.</p><p>At five hours per study day, that works out to 240–300 days. Six days a week gives you 40–50 weeks. Reserve separate time for the exam, grading and a possible retake.</p><p>Spend two hours learning, two practicing the same material and one checking your work. Recalculate after stages 06, 08 and 19 using your actual hours.</p><a href="https://help.hackthebox.com/en/articles/12741910-academy-modules-paths" target="_blank" rel="noopener noreferrer">HTB study estimates</a></details>
+      <details class="topic guide" id="changes"><summary>What changed in 2.1<span class="topic-chevron" aria-hidden="true">+</span></summary><ul><li>Complete three full Academy modules before CDEP 05, 09 and 12. The short checks still help you review the material before each course.</li><li>The three modules add 82 sections and an estimated 95 hours, or 19 five-hour study days.</li><li>Your saved stages stay checked in this browser. The new stages start unchecked. The official CDEP path still has 13 modules and 250 sections.</li></ul></details>
+      <details class="topic guide" id="path"><summary>Official HTB path · 13 modules<span class="topic-chevron" aria-hidden="true">+</span></summary><p>The Purple introduction is required for the range. HTB recommends the background for modules 05, 09 and 12. This guide includes all three courses in full. They are separate from the 13 modules required for exam entry. The free readings cover selected concepts. HTB labs and TrainSec videos require separate access.</p><ol id="official-order"><li><a href="#topic-detection-range">Detection &amp; OpSec Cyber Range</a></li><li><a href="#topic-intro-detection-engineering">Introduction to Detection Engineering</a></li><li><a href="#topic-htb-windbg">Introduction to Dynamic Analysis with WinDbg</a></li><li><a href="#topic-process-injection">Process Injection Attacks and Detection</a></li><li><a href="#topic-linux-injection">Linux Process Injections &amp; Detections</a></li><li><a href="#topic-low-level-detectability">Windows Low Level Detectability</a></li><li><a href="#topic-token-manipulation">Detecting Access Token Manipulation Attacks</a></li><li><a href="#topic-api-monitoring">Windows API Monitoring and Hooking</a></li><li><a href="#topic-privesc-tradecraft">Privilege Escalation Tradecraft Analysis</a></li><li><a href="#topic-persistence-tradecraft">Persistence Tradecraft Analysis</a></li><li><a href="#topic-wmi-tradecraft">WMI Tradecraft Analysis</a></li><li><a href="#topic-credential-access-tradecraft">Credential Access Tradecraft Analysis</a></li><li><a href="#topic-kernel-telemetry">Windows Kernel Telemetry &amp; Detection Techniques</a></li></ol><ul class="readings"><li><a href="https://academy.hackthebox.com/path/preview/detection-engineer" target="_blank" rel="noopener noreferrer">Official path</a></li><li><a href="https://academy.hackthebox.com/preview/certifications/htb-certified-detection-engineering-principal" target="_blank" rel="noopener noreferrer">Exam rules</a></li><li><a href="https://help.hackthebox.com/en/articles/12741910-academy-modules-paths" target="_blank" rel="noopener noreferrer">HTB study estimates</a></li></ul></details>
+      <details class="topic guide" id="pace"><summary>Planning a five-hour study day<span class="topic-chevron" aria-hidden="true">+</span></summary><p>Allow 1,295–1,595 hours through the mock report. That works out to 259–319 five-hour study days. At five hours every day, the midpoint is 289 days, or about nine and a half months.</p><p>HTB estimates 600 hours for the official path. My original 1,200–1,500 hours already included that path, foundations, practice, review and the mock report. The three full modules add 7, 32 and 56 hours. Academy counts each estimated day as eight hours.</p><p>For a January 4, 2027 start, daily study puts the mock report between September 19 and November 18. Studying Monday through Saturday moves that window to November 1, 2027 through January 10, 2028. Reserve separate time for the exam, grading and any retake.</p><p>Spend two hours learning, two practicing the same material and one checking your work. Recalculate after stages 06, 08, 12, 18, 21 and 22 using your actual hours.</p><a href="https://help.hackthebox.com/en/articles/12741910-academy-modules-paths" target="_blank" rel="noopener noreferrer">HTB study estimates</a></details>
     </div>
     <section id="roadmap" aria-label="Study roadmap">
     <section class="phase" id="foundations" aria-labelledby="heading-foundations">
@@ -216,16 +216,29 @@ FIN-7,reporter,1
 <section class="reading" id="topic-ost2-dbg1012"><h4>6 · GDB for Windows Debugger Users</h4><p>Read the sample session and the opening of §4.10. Compare the selected thread and stack with WinDbg.</p><ul class="readings"><li><a href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/Sample-Session.html" target="_blank" rel="noopener noreferrer">GDB §1 · A Sample Session</a></li><li><a href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/Threads.html" target="_blank" rel="noopener noreferrer">§4.10 · Multiple Threads</a></li></ul></section>
 <section class="reading"><h4>8 · Threads and Synchronization</h4><p>Explain what threads share and what a lock protects.</p><ul class="readings"><li><a href="https://man7.org/linux/man-pages/man7/pthreads.7.html#DESCRIPTION" target="_blank" rel="noopener noreferrer">pthreads(7)</a></li><li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-api.pdf" target="_blank" rel="noopener noreferrer">OSTEP §§27.3–27.4 · Locks and Condition Variables</a></li></ul></section>
 <section class="reading"><h4>9 · Memory Management</h4><p>Follow a file mapping and explain why a page might be absent from physical memory.</p><ul class="readings"><li><a href="https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer" target="_blank" rel="noopener noreferrer">Virtual Memory Primer</a></li><li><a href="https://man7.org/linux/man-pages/man2/mmap.2.html#DESCRIPTION" target="_blank" rel="noopener noreferrer">mmap(2)</a></li><li><a href="https://docs.kernel.org/admin-guide/mm/concepts.html#anonymous-memory" target="_blank" rel="noopener noreferrer">Anonymous Memory</a></li><li><a href="https://docs.kernel.org/admin-guide/mm/concepts.html#reclaim" target="_blank" rel="noopener noreferrer">Reclaim</a></li><li><a href="https://docs.kernel.org/admin-guide/mm/concepts.html#oom-killer" target="_blank" rel="noopener noreferrer">OOM Killer</a></li></ul></section>
-<section class="reading" id="topic-linux-buffer-overflows"><h4>Before module 05</h4><p>HTB recommends Stack-Based Buffer Overflows on Linux x86 as background. Check that you can distinguish local data, a call frame and a memory error in a report from your own program. Separate the observed failure from the suspected cause.</p><ul class="readings"><li><a href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/Backtrace.html" target="_blank" rel="noopener noreferrer">GDB §8.2 · Backtraces</a></li><li><a href="https://clang.llvm.org/docs/AddressSanitizer.html" target="_blank" rel="noopener noreferrer">AddressSanitizer · Reading reports</a></li></ul></section>
+<section class="reading"><h4>Quick check before stage 12</h4><p>Check that you can distinguish local data, a call frame and a memory error in a report from your own program. Separate the observed failure from the suspected cause.</p><ul class="readings"><li><a href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/Backtrace.html" target="_blank" rel="noopener noreferrer">GDB §8.2 · Backtraces</a></li><li><a href="https://clang.llvm.org/docs/AddressSanitizer.html" target="_blank" rel="noopener noreferrer">AddressSanitizer · Reading reports</a></li></ul></section>
         <p class="goal"><strong>Practice check</strong> On a sample crash report, identify the current frame and its caller. Explain why a memory fault alone cannot tell you what caused it.</p>
         <details class="optional"><summary>Optional references and paid alternatives</summary><ul class="readings"><li><a href="https://trainsec.net/courses/linux-internals-for-windows-professionals/" target="_blank" rel="noopener noreferrer">TrainSec · Linux Internals for Windows Professionals</a></li><li><a href="https://man7.org/tlpi/" target="_blank" rel="noopener noreferrer">The Linux Programming Interface · book</a></li></ul></details>
       </div>
     </details>
   </div>
 <div class="step">
-    <label class="tick" hidden><input type="checkbox" data-stage="linux-injection" aria-label="Complete stage 12 · Linux Process Injections &amp; Detections"></label>
+    <label class="tick" hidden><input type="checkbox" data-stage="linux-buffer-overflows" aria-label="Complete stage 12 · Stack-Based Buffer Overflows on Linux x86"></label>
+    <details class="topic" id="topic-linux-buffer-overflows">
+      <summary><span class="ordinal">12</span><span><small>Full HTB prep · 13 sections · 7 hours</small>Stack-Based Buffer Overflows on Linux x86</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Finish all 13 sections, exercises and assessments in Academy before CDEP 05 · Linux Process Injections &amp; Detections.</p>
+
+        <section class="reading"><h4>Why this comes next</h4><p>HTB recommends this module as background for CDEP 05. This plan includes the full course. Academy estimates 7 hours.</p><ul class="readings"><li><a href="https://academy.hackthebox.com/course/preview/linux-process-injections--detections" target="_blank" rel="noopener noreferrer">HTB · CDEP 05 prerequisites</a></li></ul></section>
+        <p class="goal"><strong>Completion check</strong> Academy shows 100% completion for Stack-Based Buffer Overflows on Linux x86.</p>
+
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="linux-injection" aria-label="Complete stage 13 · Linux Process Injections &amp; Detections"></label>
     <details class="topic" id="topic-linux-injection">
-      <summary><span class="ordinal">12</span><span><small>HTB 05 · 20 sections</small>Linux Process Injections &amp; Detections</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <summary><span class="ordinal">13</span><span><small>HTB 05 · 20 sections</small>Linux Process Injections &amp; Detections</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
       <div class="topic-content">
         <p class="topic-summary">Read the Linux evidence in the context of a specific process and point in time. Compare the executable on disk with its memory map.</p>
         <a href="https://academy.hackthebox.com/course/preview/linux-process-injections--detections" target="_blank" rel="noopener noreferrer">Open HTB module 05</a>
@@ -236,9 +249,9 @@ FIN-7,reporter,1
     </details>
   </div>
 <div class="step">
-    <label class="tick" hidden><input type="checkbox" data-stage="low-level-detectability" aria-label="Complete stage 13 · Windows Low Level Detectability"></label>
+    <label class="tick" hidden><input type="checkbox" data-stage="low-level-detectability" aria-label="Complete stage 14 · Windows Low Level Detectability"></label>
     <details class="topic" id="topic-low-level-detectability">
-      <summary><span class="ordinal">13</span><span><small>HTB 06 · 17 sections</small>Windows Low Level Detectability</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <summary><span class="ordinal">14</span><span><small>HTB 06 · 17 sections</small>Windows Low Level Detectability</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
       <div class="topic-content">
         <p class="topic-summary">Return to Windows and trace one application action through the API, the sensor and the resulting event.</p>
         <a href="https://academy.hackthebox.com/course/preview/windows-low-level-detectability" target="_blank" rel="noopener noreferrer">Open HTB module 06</a>
@@ -251,11 +264,11 @@ FIN-7,reporter,1
 <section class="phase" id="windows-detection" aria-labelledby="heading-windows-detection">
       <h2 id="heading-windows-detection">Identity and APIs</h2>
       <div class="phase-body"><div class="step">
-    <label class="tick" hidden><input type="checkbox" data-stage="windows-security" aria-label="Complete stage 14 · Windows security and access decisions"></label>
+    <label class="tick" hidden><input type="checkbox" data-stage="windows-security" aria-label="Complete stage 15 · Windows security and access decisions"></label>
     <details class="topic" id="topic-windows-security">
-      <summary><span class="ordinal">14</span><span><small>Study prep</small>Windows security and access decisions</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <summary><span class="ordinal">15</span><span><small>Study prep</small>Windows security and access decisions</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
       <div class="topic-content">
-        <p class="topic-summary">Use the security chapters of Windows Internals Day 5 now. Leave the I/O chapters until stage 22.</p>
+        <p class="topic-summary">Use the security chapters of Windows Internals Day 5 now. Leave the I/O chapters until stage 25.</p>
 
         <section class="reading"><h4>Security in Detail</h4><p>Read through Local Security Authority, then the UAC sign-in process. Separate authentication from authorization.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/windows-authentication-architecture" target="_blank" rel="noopener noreferrer">Windows Authentication Architecture</a></li><li><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works#sign-in-process" target="_blank" rel="noopener noreferrer">UAC · Sign-in process</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-model" target="_blank" rel="noopener noreferrer">Access Control Model</a></li></ul></section>
 <section class="reading"><h4>Securing Objects</h4><p>Identify the security identifier, token and privilege. Compare the security descriptor with the result of the access check.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/security-identifiers" target="_blank" rel="noopener noreferrer">SIDs</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens#access-token-contents" target="_blank" rel="noopener noreferrer">token contents</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/privileges" target="_blank" rel="noopener noreferrer">privileges</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptors" target="_blank" rel="noopener noreferrer">security descriptors</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object" target="_blank" rel="noopener noreferrer">How AccessCheck Works</a></li></ul></section>
@@ -266,9 +279,9 @@ FIN-7,reporter,1
     </details>
   </div>
 <div class="step">
-    <label class="tick" hidden><input type="checkbox" data-stage="token-manipulation" aria-label="Complete stage 15 · Detecting Access Token Manipulation Attacks"></label>
+    <label class="tick" hidden><input type="checkbox" data-stage="token-manipulation" aria-label="Complete stage 16 · Detecting Access Token Manipulation Attacks"></label>
     <details class="topic" id="topic-token-manipulation">
-      <summary><span class="ordinal">15</span><span><small>HTB 07 · 17 sections</small>Detecting Access Token Manipulation Attacks</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <summary><span class="ordinal">16</span><span><small>HTB 07 · 17 sections</small>Detecting Access Token Manipulation Attacks</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
       <div class="topic-content">
         <p class="topic-summary">Compare identity evidence before and after one operation. Decide which identity the system actually evaluated.</p>
         <a href="https://academy.hackthebox.com/course/preview/detecting-access-token-manipulation-attacks" target="_blank" rel="noopener noreferrer">Open HTB module 07</a>
@@ -279,14 +292,14 @@ FIN-7,reporter,1
     </details>
   </div>
 <div class="step">
-    <label class="tick" hidden><input type="checkbox" data-stage="api-monitoring" aria-label="Complete stage 16 · Windows API Monitoring and Hooking"></label>
+    <label class="tick" hidden><input type="checkbox" data-stage="api-monitoring" aria-label="Complete stage 17 · Windows API Monitoring and Hooking"></label>
     <details class="topic" id="topic-api-monitoring">
-      <summary><span class="ordinal">16</span><span><small>HTB 08 · 12 sections</small>Windows API Monitoring and Hooking</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <summary><span class="ordinal">17</span><span><small>HTB 08 · 12 sections</small>Windows API Monitoring and Hooking</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
       <div class="topic-content">
         <p class="topic-summary">Compare what an API monitor records with what the operating system reports. Identify the request, return value and outcome separately.</p>
         <a href="https://academy.hackthebox.com/course/preview/windows-api-monitoring-and-hooking" target="_blank" rel="noopener noreferrer">Open HTB module 08</a>
         <section class="reading" id="topic-com-wmi"><h4>Before module 09 · COM</h4><p>Sketch a client, a component and an interface. Distinguish a class identifier from an interface identifier, then explain what activation means. Identify the caller separately from the component.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/com/com-clients-and-servers" target="_blank" rel="noopener noreferrer">COM clients and servers</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/com/com-objects-and-interfaces" target="_blank" rel="noopener noreferrer">COM objects and interfaces</a></li></ul></section>
-<section class="reading" id="topic-windows-privesc-foundation"><h4>Check the privilege context</h4><p>HTB recommends Windows Privilege Escalation as background. Given an access record, distinguish group membership, an enabled privilege and a permission on the target. State which evidence supports a change of authority.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/privileges" target="_blank" rel="noopener noreferrer">Privileges</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object" target="_blank" rel="noopener noreferrer">Access checks</a></li></ul></section>
+<section class="reading"><h4>Quick check before stage 18</h4><p>Given an access record, distinguish group membership, an enabled privilege and a permission on the target. State which evidence supports a change of authority.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/privileges" target="_blank" rel="noopener noreferrer">Privileges</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object" target="_blank" rel="noopener noreferrer">Access checks</a></li></ul></section>
         <p class="goal"><strong>Practice check</strong> Show two requests that look similar at entry but have different outcomes. Explain how that affects your detection.</p>
 
       </div>
@@ -295,9 +308,22 @@ FIN-7,reporter,1
 <section class="phase" id="windows-tradecraft" aria-labelledby="heading-windows-tradecraft">
       <h2 id="heading-windows-tradecraft">Windows investigations</h2>
       <div class="phase-body"><div class="step">
-    <label class="tick" hidden><input type="checkbox" data-stage="privesc-tradecraft" aria-label="Complete stage 17 · Privilege Escalation Tradecraft Analysis"></label>
+    <label class="tick" hidden><input type="checkbox" data-stage="windows-privesc-foundation" aria-label="Complete stage 18 · Windows Privilege Escalation"></label>
+    <details class="topic" id="topic-windows-privesc-foundation">
+      <summary><span class="ordinal">18</span><span><small>Full HTB prep · 33 sections · 32 hours</small>Windows Privilege Escalation</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Finish all 33 sections, exercises and assessments in Academy before CDEP 09 · Privilege Escalation Tradecraft Analysis.</p>
+
+        <section class="reading"><h4>Why this comes next</h4><p>HTB recommends this module as background for CDEP 09. This plan includes the full course. Academy estimates 32 hours (4 days × 8 hours).</p><ul class="readings"><li><a href="https://academy.hackthebox.com/course/preview/privilege-escalation-tradecraft-analysis" target="_blank" rel="noopener noreferrer">HTB · CDEP 09 prerequisites</a></li></ul></section>
+        <p class="goal"><strong>Completion check</strong> Academy shows 100% completion for Windows Privilege Escalation.</p>
+
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="privesc-tradecraft" aria-label="Complete stage 19 · Privilege Escalation Tradecraft Analysis"></label>
     <details class="topic" id="topic-privesc-tradecraft">
-      <summary><span class="ordinal">17</span><span><small>HTB 09 · 24 sections</small>Privilege Escalation Tradecraft Analysis</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <summary><span class="ordinal">19</span><span><small>HTB 09 · 24 sections</small>Privilege Escalation Tradecraft Analysis</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
       <div class="topic-content">
         <p class="topic-summary">Compare the security context at the beginning and end of a Windows investigation. Reconcile token evidence with the observed result.</p>
         <a href="https://academy.hackthebox.com/course/preview/privilege-escalation-tradecraft-analysis" target="_blank" rel="noopener noreferrer">Open HTB module 09</a>
@@ -308,9 +334,9 @@ FIN-7,reporter,1
     </details>
   </div>
 <div class="step">
-    <label class="tick" hidden><input type="checkbox" data-stage="persistence-tradecraft" aria-label="Complete stage 18 · Persistence Tradecraft Analysis"></label>
+    <label class="tick" hidden><input type="checkbox" data-stage="persistence-tradecraft" aria-label="Complete stage 20 · Persistence Tradecraft Analysis"></label>
     <details class="topic" id="topic-persistence-tradecraft">
-      <summary><span class="ordinal">18</span><span><small>HTB 10 · 18 sections</small>Persistence Tradecraft Analysis</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <summary><span class="ordinal">20</span><span><small>HTB 10 · 18 sections</small>Persistence Tradecraft Analysis</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
       <div class="topic-content">
         <p class="topic-summary">Build a timeline that separates a change in configuration, the next launch and the observed outcome. Include a legitimate maintenance case.</p>
         <a href="https://academy.hackthebox.com/course/preview/persistence-tradecraft-analysis" target="_blank" rel="noopener noreferrer">Open HTB module 10</a>
@@ -321,22 +347,35 @@ FIN-7,reporter,1
     </details>
   </div>
 <div class="step">
-    <label class="tick" hidden><input type="checkbox" data-stage="wmi-tradecraft" aria-label="Complete stage 19 · WMI Tradecraft Analysis"></label>
+    <label class="tick" hidden><input type="checkbox" data-stage="wmi-tradecraft" aria-label="Complete stage 21 · WMI Tradecraft Analysis"></label>
     <details class="topic" id="topic-wmi-tradecraft">
-      <summary><span class="ordinal">19</span><span><small>HTB 11 · 12 sections</small>WMI Tradecraft Analysis</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <summary><span class="ordinal">21</span><span><small>HTB 11 · 12 sections</small>WMI Tradecraft Analysis</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
       <div class="topic-content">
         <p class="topic-summary">Trace a management request from the client to the provider. Compare normal administration with the activity under review.</p>
         <a href="https://academy.hackthebox.com/course/preview/wmi-tradecraft-analysis" target="_blank" rel="noopener noreferrer">Open HTB module 11</a>
-        <section class="reading" id="topic-active-directory-foundation"><h4>Before module 12 · Domain identity</h4><p>HTB recommends Active Directory Enumeration &amp; Attacks as background. Draw the account domain, resource domain and direction of trust. Explain what a successful sign-in proves and which separate record would show access to a resource.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-the-active-directory-logical-model" target="_blank" rel="noopener noreferrer">AD logical model</a></li><li><a href="https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/windows-authentication-concepts" target="_blank" rel="noopener noreferrer">Authentication and domain trusts</a></li><li><a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/access-control" target="_blank" rel="noopener noreferrer">Permissions and inheritance</a></li></ul></section>
+        <section class="reading"><h4>Quick check before stage 22</h4><p>Draw the account domain, resource domain and direction of trust. Explain what a successful sign-in proves and which separate record would show access to a resource.</p><ul class="readings"><li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-the-active-directory-logical-model" target="_blank" rel="noopener noreferrer">AD logical model</a></li><li><a href="https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/windows-authentication-concepts" target="_blank" rel="noopener noreferrer">Authentication and domain trusts</a></li><li><a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/access-control" target="_blank" rel="noopener noreferrer">Permissions and inheritance</a></li></ul></section>
         <p class="goal"><strong>Practice check</strong> Explain the purpose of a WMI event subscription, identify the records supporting attribution and document one uncertainty.</p>
 
       </div>
     </details>
   </div>
 <div class="step">
-    <label class="tick" hidden><input type="checkbox" data-stage="credential-access-tradecraft" aria-label="Complete stage 20 · Credential Access Tradecraft Analysis"></label>
+    <label class="tick" hidden><input type="checkbox" data-stage="active-directory-foundation" aria-label="Complete stage 22 · Active Directory Enumeration &amp; Attacks"></label>
+    <details class="topic" id="topic-active-directory-foundation">
+      <summary><span class="ordinal">22</span><span><small>Full HTB prep · 36 sections · 56 hours</small>Active Directory Enumeration &amp; Attacks</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <div class="topic-content">
+        <p class="topic-summary">Finish all 36 sections, exercises and assessments in Academy before CDEP 12 · Credential Access Tradecraft Analysis.</p>
+
+        <section class="reading"><h4>Why this comes next</h4><p>HTB recommends this module as background for CDEP 12. This plan includes the full course. Academy estimates 56 hours (7 days × 8 hours).</p><ul class="readings"><li><a href="https://academy.hackthebox.com/course/preview/credential-access-tradecraft-analysis" target="_blank" rel="noopener noreferrer">HTB · CDEP 12 prerequisites</a></li></ul></section>
+        <p class="goal"><strong>Completion check</strong> Academy shows 100% completion for Active Directory Enumeration &amp; Attacks.</p>
+
+      </div>
+    </details>
+  </div>
+<div class="step">
+    <label class="tick" hidden><input type="checkbox" data-stage="credential-access-tradecraft" aria-label="Complete stage 23 · Credential Access Tradecraft Analysis"></label>
     <details class="topic" id="topic-credential-access-tradecraft">
-      <summary><span class="ordinal">20</span><span><small>HTB 12 · 21 sections</small>Credential Access Tradecraft Analysis</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <summary><span class="ordinal">23</span><span><small>HTB 12 · 21 sections</small>Credential Access Tradecraft Analysis</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
       <div class="topic-content">
         <p class="topic-summary">Correlate domain and endpoint records. Separate validation, creation of a session and access to a resource.</p>
         <a href="https://academy.hackthebox.com/course/preview/credential-access-tradecraft-analysis" target="_blank" rel="noopener noreferrer">Open HTB module 12</a>
@@ -349,9 +388,9 @@ FIN-7,reporter,1
 <section class="phase" id="windows-kernel" aria-labelledby="heading-windows-kernel">
       <h2 id="heading-windows-kernel">Kernel telemetry</h2>
       <div class="phase-body"><div class="step">
-    <label class="tick" hidden><input type="checkbox" data-stage="kernel-mechanisms" aria-label="Complete stage 21 · Windows kernel mechanisms"></label>
+    <label class="tick" hidden><input type="checkbox" data-stage="kernel-mechanisms" aria-label="Complete stage 24 · Windows kernel mechanisms"></label>
     <details class="topic" id="topic-kernel-mechanisms">
-      <summary><span class="ordinal">21</span><span><small>Study prep</small>Windows kernel mechanisms</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <summary><span class="ordinal">24</span><span><small>Study prep</small>Windows kernel mechanisms</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
       <div class="topic-content">
         <p class="topic-summary">Use the selected Day 3 chapters to connect a kernel observation to a searchable event.</p>
 
@@ -364,9 +403,9 @@ FIN-7,reporter,1
     </details>
   </div>
 <div class="step">
-    <label class="tick" hidden><input type="checkbox" data-stage="windows-io" aria-label="Complete stage 22 · Windows I/O and drivers"></label>
+    <label class="tick" hidden><input type="checkbox" data-stage="windows-io" aria-label="Complete stage 25 · Windows I/O and drivers"></label>
     <details class="topic" id="topic-windows-io">
-      <summary><span class="ordinal">22</span><span><small>Study prep</small>Windows I/O and drivers</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <summary><span class="ordinal">25</span><span><small>Study prep</small>Windows I/O and drivers</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
       <div class="topic-content">
         <p class="topic-summary">Return to the remaining Day 5 chapters. Follow a normal file read from request to completion.</p>
 
@@ -379,9 +418,9 @@ FIN-7,reporter,1
     </details>
   </div>
 <div class="step">
-    <label class="tick" hidden><input type="checkbox" data-stage="kernel-telemetry" aria-label="Complete stage 23 · Windows Kernel Telemetry &amp; Detection Techniques"></label>
+    <label class="tick" hidden><input type="checkbox" data-stage="kernel-telemetry" aria-label="Complete stage 26 · Windows Kernel Telemetry &amp; Detection Techniques"></label>
     <details class="topic" id="topic-kernel-telemetry">
-      <summary><span class="ordinal">23</span><span><small>HTB 13 · 25 sections</small>Windows Kernel Telemetry &amp; Detection Techniques</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <summary><span class="ordinal">26</span><span><small>HTB 13 · 25 sections</small>Windows Kernel Telemetry &amp; Detection Techniques</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
       <div class="topic-content">
         <p class="topic-summary">Reconcile two observations of the same event. Check the event version, provider, collection settings, decoding and query assumptions.</p>
         <a href="https://academy.hackthebox.com/course/preview/windows-kernel-telemetry--detection-techniques" target="_blank" rel="noopener noreferrer">Open HTB module 13</a>
@@ -394,9 +433,9 @@ FIN-7,reporter,1
 <section class="phase" id="certification" aria-labelledby="heading-certification">
       <h2 id="heading-certification">Rehearsal and exam</h2>
       <div class="phase-body"><div class="step">
-    <label class="tick" hidden><input type="checkbox" data-stage="mock-report" aria-label="Complete stage 24 · Investigate an unfamiliar case"></label>
+    <label class="tick" hidden><input type="checkbox" data-stage="mock-report" aria-label="Complete stage 27 · Investigate an unfamiliar case"></label>
     <details class="topic" id="topic-mock-report">
-      <summary><span class="ordinal">24</span><span><small>Practice</small>Investigate an unfamiliar case</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <summary><span class="ordinal">27</span><span><small>Practice</small>Investigate an unfamiliar case</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
       <div class="topic-content">
         <p class="topic-summary">Choose one authorized practice case you have never seen. This two-session rehearsal is a study exercise. HTB’s actual exam uses a different clock.</p>
 
@@ -409,9 +448,9 @@ FIN-7,reporter,1
     </details>
   </div>
 <div class="step">
-    <label class="tick" hidden><input type="checkbox" data-stage="official-path" aria-label="Complete stage 25 · CDEP exam and professional report"></label>
+    <label class="tick" hidden><input type="checkbox" data-stage="official-path" aria-label="Complete stage 28 · CDEP exam and professional report"></label>
     <details class="topic" id="topic-official-path">
-      <summary><span class="ordinal">25</span><span><small>Certification</small>CDEP exam and professional report</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
+      <summary><span class="ordinal">28</span><span><small>Certification</small>CDEP exam and professional report</span><span class="topic-chevron" aria-hidden="true">+</span></summary>
       <div class="topic-content">
         <p class="topic-summary">HTB requires 100% completion of the Detection Engineer path and a valid exam voucher. Check Academy for the current terms before entering.</p>
 

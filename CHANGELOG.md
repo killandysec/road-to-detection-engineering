@@ -1,3 +1,13 @@
+# Road to HTB CDEP 2.1
+
+December 19, 2026 · DE&TH DIARIES
+
+- The guide now has 28 stages. Complete Stack-Based Buffer Overflows on Linux x86 at stage 12, Windows Privilege Escalation at stage 18 and Active Directory Enumeration & Attacks at stage 22. They come immediately before CDEP 05, 09 and 12 respectively.
+- HTB recommends this background. The guide now includes all three modules in full. The 13-module certification path stays in its original order.
+- Academy estimates 7 hours, 4 days and 7 days for these courses. At [eight hours per Academy day](https://help.hackthebox.com/en/articles/12741910-academy-modules-paths), the 82 additional sections add 95 hours, or 19 five-hour study days.
+- The revised study budget is 1,295–1,595 hours through the mock report. Reserve additional time for the exam and grading.
+- Existing progress and topic links carry over in the same browser. Each new stage has its own completion checkbox.
+
 # Road to HTB CDEP 2.0
 
 December 19, 2026 · DE&TH DIARIES

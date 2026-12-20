@@ -10,7 +10,11 @@ const write = (name, text) => fs.writeFileSync(path.join(base, name), text);
 const d = JSON.parse(fs.readFileSync(path.join(base, 'data.js'), 'utf8').replace(/^window\.ROADMAP\s*=\s*/, '').replace(/;\s*$/, ''));
 const stages = d.phases.flatMap(p => p.steps);
 const modules = stages.filter(t => t.pathNumber);
-assert.equal(stages.length, 25);
+assert.equal(stages.length, 28);
+const prep = stages.filter(t => t.prepFor);
+assert.deepEqual(prep.map(t => [stages.indexOf(t)+1, t.prepFor, t.sections, t.prepHours]),
+  [[12,5,13,7], [18,9,33,32], [22,12,36,56]]);
+for (const t of prep) assert.equal(stages[stages.indexOf(t)+1].pathNumber, t.prepFor);
 assert.equal(modules.length, 13);
 assert.deepEqual(modules.map(t => t.id), d.officialOrder);
 assert.deepEqual(modules.map(t => t.pathNumber), Array.from({length:13}, (_,i) => i+1));
@@ -24,7 +28,7 @@ const ext = ([label, url]) => {
   return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
 };
 const resources = links => links.length ? `<ul class="readings">${links.map(r=>`<li>${ext(r)}</li>`).join('')}</ul>` : '';
-const goalLabel = 'Practice check';
+const goalLabel = t => t.prepFor ? 'Completion check' : 'Practice check';
 function group(g) {
   const alias = g.id ? ` id="topic-${esc(g.id)}"` : '';
   const exercise = g.sample ? `<pre><code>${esc(g.sample)}</code></pre><details class="solution"><summary>Check your count</summary><p>${esc(g.check)}</p></details>` : '';
@@ -40,14 +44,14 @@ function topic(t) {
         <p class="topic-summary">${esc(t.summary)}</p>
         ${t.moduleUrl ? ext([`Open HTB module ${num(t.pathNumber)}`,t.moduleUrl]) : ''}
         ${t.groups.map(group).join('\n')}
-        <p class="goal"><strong>${goalLabel}</strong> ${esc(t.goal)}</p>
+        <p class="goal"><strong>${goalLabel(t)}</strong> ${esc(t.goal)}</p>
         ${t.alternatives.length ? `<details class="optional"><summary>Optional references and paid alternatives</summary>${resources(t.alternatives)}</details>` : ''}
       </div>
     </details>
   </div>`;
 }
-const intro = 'Try the practice check first. If you can already do it, skip the review. Complete every HTB path module and its assessments in Academy.';
-const distinction = 'The Purple introduction is required for the range. The other prep stages are study recommendations. The free readings cover selected concepts. HTB labs and TrainSec videos require separate access.';
+const intro = 'Work on one stage at a time. Skip a review if you already know the material. Finish each full prep module and each path module at 100% in Academy.';
+const distinction = 'The Purple introduction is required for the range. HTB recommends the background for modules 05, 09 and 12. This guide includes all three courses in full. They are separate from the 13 modules required for exam entry. The free readings cover selected concepts. HTB labs and TrainSec videos require separate access.';
 const date = new Date(d.updated+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'long',day:'numeric',year:'numeric'});
 const reaction = '<figure class="manga-panel"><img src="https://i.pinimg.com/736x/a6/80/1c/a6801c177dd75370cd92a33e823fe53d.jpg" alt="A puzzled, sweating Killy glances sideways in a black-and-white BLAME! panel." width="736" height="451" loading="lazy" referrerpolicy="no-referrer"><figcaption>BLAME! / Tsutomu Nihei · <a href="https://www.pinterest.com/pin/1107111520935494274/" target="_blank" rel="noopener noreferrer">source</a></figcaption></figure>';
 const shell = `<!doctype html>
@@ -83,7 +87,7 @@ const shell = `<!doctype html>
       <p class="lead">${esc(d.summary)}</p>
       <p>${esc(intro)}</p>
       <nav class="links"><a href="#topic-purple-intro" id="resume">Start at stage 01</a><a href="roadmap.md" download>Download Markdown</a></nav>
-      <div class="meter" hidden><progress value="0" max="25" aria-label="Completed stages"></progress><output aria-live="polite"></output></div>
+      <div class="meter" hidden><progress value="0" max="${stages.length}" aria-label="Completed stages"></progress><output aria-live="polite"></output></div>
       <div class="storage" hidden>Progress stays in this browser. Academy tracks certification credit.</div>
       <details class="topic guide" id="changes"><summary>What changed in ${esc(d.version)}<span class="topic-chevron" aria-hidden="true">+</span></summary><ul>${d.changes.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details>
       <details class="topic guide" id="path"><summary>Official HTB path · 13 modules<span class="topic-chevron" aria-hidden="true">+</span></summary><p>${esc(distinction)}</p><ol id="official-order">${modules.map(t=>`<li><a href="#topic-${t.id}">${esc(t.title)}</a></li>`).join('')}</ol>${resources(d.references)}</details>
@@ -116,7 +120,7 @@ const mdLinks = links => links.map(([l,u])=>`[${l}](${u})`).join(' · ');
 const md = [`# ${d.title}`,`DE&TH DIARIES · Andy · Edition ${d.version} · ${date}`, d.summary, intro, distinction, mdLinks(d.references),
   '## What changed', d.changes.map(c=>'- '+c).join('\n'),
   '## Study plan', ...d.pacing,
-  '## Track your progress', 'Check off a stage after its practice check or Academy assessment. The 13 numbered HTB modules are the official path.',
+  '## Track your progress', 'Mark a review complete when you can pass its check. For a full prep or path module, wait until Academy shows 100%. Only the 13 modules labeled HTB 01–13 count toward the official path.',
   stages.map(t=>`- [ ] ${pos(t)} · ${t.title} — ${status(t)}`).join('\n')];
 const addGroup = g => {
   md.push(`**${g.label}** · ${g.text}`);
@@ -128,7 +132,7 @@ for(const p of d.phases) {
   for(const t of p.steps) {
     md.push(`### ${pos(t)} · ${t.title}`, `*${status(t)}*${t.moduleUrl ? ' · '+mdLinks([['Open module in Academy',t.moduleUrl]]) : ''}`,t.summary);
     t.groups.forEach(addGroup);
-    md.push(`**${goalLabel}** · ${t.goal}`);
+    md.push(`**${goalLabel(t)}** · ${t.goal}`);
     if(t.alternatives.length) md.push('**Optional references and paid alternatives** · '+mdLinks(t.alternatives));
   }
 }
@@ -136,4 +140,4 @@ md.push('## Optional deeper study');
 d.extra.forEach(addGroup);
 md.push('[DE&TH DIARIES](https://deathdiaries.com/blogs/road-to-htb-cdep/) · [GitHub](https://github.com/killandysec/road-to-detection-engineering)');
 write('roadmap.md', md.join('\n\n')+'\n');
-console.log('Built Road to HTB CDEP · 25 stages · 13 modules · 250 sections');
+console.log('Built Road to HTB CDEP · 28 stages · 13 path modules (250 sections) · 3 full prep modules (82 sections)');

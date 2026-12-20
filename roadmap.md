@@ -1,35 +1,34 @@
 # Road to HTB CDEP
 
-DE&TH DIARIES · Andy · Edition 2.0 · December 19, 2026
+DE&TH DIARIES · Andy · Edition 2.1 · December 19, 2026
 
-A 25-stage guide to HTB Certified Detection Engineering Principal. Work through all 13 modules in order, with free readings and practical checks before you need each skill.
+A 28-stage study plan for HTB Certified Detection Engineering Principal. Follow all 13 path modules in order, with three full HTB prep modules, free readings and a timed practice report.
 
-Try the practice check first. If you can already do it, skip the review. Complete every HTB path module and its assessments in Academy.
+Work on one stage at a time. Skip a review if you already know the material. Finish each full prep module and each path module at 100% in Academy.
 
-The Purple introduction is required for the range. The other prep stages are study recommendations. The free readings cover selected concepts. HTB labs and TrainSec videos require separate access.
+The Purple introduction is required for the range. HTB recommends the background for modules 05, 09 and 12. This guide includes all three courses in full. They are separate from the 13 modules required for exam entry. The free readings cover selected concepts. HTB labs and TrainSec videos require separate access.
 
 [Official path](https://academy.hackthebox.com/path/preview/detection-engineer) · [Exam rules](https://academy.hackthebox.com/preview/certifications/htb-certified-detection-engineering-principal) · [HTB study estimates](https://help.hackthebox.com/en/articles/12741910-academy-modules-paths)
 
 ## What changed
 
-- The range comes first, after the required Purple introduction. The opening check helps experienced analysts decide what to skip.
-- Prepare for the first decompiler example in module 02. Follow a small program you compiled before looking at unfamiliar code.
-- Three recommendations from the original guide now have practice checks before modules 05, 09 and 12. They cover crash evidence, Windows privileges and domain trust.
-- Use the free Windows and Linux readings in sequence. Each group identifies the corresponding TrainSec chapters for readers who already own them.
-- Finish with an unfamiliar case, a tested detection and a report another analyst can reproduce.
-- Check off stages in the browser and resume at the first unfinished one. The Markdown edition has its own checklist.
+- Complete three full Academy modules before CDEP 05, 09 and 12. The short checks still help you review the material before each course.
+- The three modules add 82 sections and an estimated 95 hours, or 19 five-hour study days.
+- Your saved stages stay checked in this browser. The new stages start unchecked. The official CDEP path still has 13 modules and 250 sections.
 
 ## Study plan
 
-HTB estimates 600 hours for the path alone. My planning range is 1,200–1,500 hours including foundations, labs, review and the mock report. Your experience will change that estimate.
+Allow 1,295–1,595 hours through the mock report. That works out to 259–319 five-hour study days. At five hours every day, the midpoint is 289 days, or about nine and a half months.
 
-At five hours per study day, that works out to 240–300 days. Six days a week gives you 40–50 weeks. Reserve separate time for the exam, grading and a possible retake.
+HTB estimates 600 hours for the official path. My original 1,200–1,500 hours already included that path, foundations, practice, review and the mock report. The three full modules add 7, 32 and 56 hours. Academy counts each estimated day as eight hours.
 
-Spend two hours learning, two practicing the same material and one checking your work. Recalculate after stages 06, 08 and 19 using your actual hours.
+For a January 4, 2027 start, daily study puts the mock report between September 19 and November 18. Studying Monday through Saturday moves that window to November 1, 2027 through January 10, 2028. Reserve separate time for the exam, grading and any retake.
+
+Spend two hours learning, two practicing the same material and one checking your work. Recalculate after stages 06, 08, 12, 18, 21 and 22 using your actual hours.
 
 ## Track your progress
 
-Check off a stage after its practice check or Academy assessment. The 13 numbered HTB modules are the official path.
+Mark a review complete when you can pass its check. For a full prep or path module, wait until Academy shows 100%. Only the 13 modules labeled HTB 01–13 count toward the official path.
 
 - [ ] 01 · Intro to Academy’s Purple Modules — Required before the range
 - [ ] 02 · Detection & OpSec Cyber Range — HTB 01 · 9 sections
@@ -42,20 +41,23 @@ Check off a stage after its practice check or Academy assessment. The 13 numbere
 - [ ] 09 · Windows processes, memory and APIs — Study prep
 - [ ] 10 · Process Injection Attacks and Detection — HTB 04 · 31 sections
 - [ ] 11 · Linux processes, GDB and memory — Study prep
-- [ ] 12 · Linux Process Injections & Detections — HTB 05 · 20 sections
-- [ ] 13 · Windows Low Level Detectability — HTB 06 · 17 sections
-- [ ] 14 · Windows security and access decisions — Study prep
-- [ ] 15 · Detecting Access Token Manipulation Attacks — HTB 07 · 17 sections
-- [ ] 16 · Windows API Monitoring and Hooking — HTB 08 · 12 sections
-- [ ] 17 · Privilege Escalation Tradecraft Analysis — HTB 09 · 24 sections
-- [ ] 18 · Persistence Tradecraft Analysis — HTB 10 · 18 sections
-- [ ] 19 · WMI Tradecraft Analysis — HTB 11 · 12 sections
-- [ ] 20 · Credential Access Tradecraft Analysis — HTB 12 · 21 sections
-- [ ] 21 · Windows kernel mechanisms — Study prep
-- [ ] 22 · Windows I/O and drivers — Study prep
-- [ ] 23 · Windows Kernel Telemetry & Detection Techniques — HTB 13 · 25 sections
-- [ ] 24 · Investigate an unfamiliar case — Practice
-- [ ] 25 · CDEP exam and professional report — Certification
+- [ ] 12 · Stack-Based Buffer Overflows on Linux x86 — Full HTB prep · 13 sections · 7 hours
+- [ ] 13 · Linux Process Injections & Detections — HTB 05 · 20 sections
+- [ ] 14 · Windows Low Level Detectability — HTB 06 · 17 sections
+- [ ] 15 · Windows security and access decisions — Study prep
+- [ ] 16 · Detecting Access Token Manipulation Attacks — HTB 07 · 17 sections
+- [ ] 17 · Windows API Monitoring and Hooking — HTB 08 · 12 sections
+- [ ] 18 · Windows Privilege Escalation — Full HTB prep · 33 sections · 32 hours
+- [ ] 19 · Privilege Escalation Tradecraft Analysis — HTB 09 · 24 sections
+- [ ] 20 · Persistence Tradecraft Analysis — HTB 10 · 18 sections
+- [ ] 21 · WMI Tradecraft Analysis — HTB 11 · 12 sections
+- [ ] 22 · Active Directory Enumeration & Attacks — Full HTB prep · 36 sections · 56 hours
+- [ ] 23 · Credential Access Tradecraft Analysis — HTB 12 · 21 sections
+- [ ] 24 · Windows kernel mechanisms — Study prep
+- [ ] 25 · Windows I/O and drivers — Study prep
+- [ ] 26 · Windows Kernel Telemetry & Detection Techniques — HTB 13 · 25 sections
+- [ ] 27 · Investigate an unfamiliar case — Practice
+- [ ] 28 · CDEP exam and professional report — Certification
 
 ## Start in the range
 
@@ -312,7 +314,7 @@ Use the free reading groups below in order, or the corresponding TrainSec Linux 
 
 [Virtual Memory Primer](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [mmap(2)](https://man7.org/linux/man-pages/man2/mmap.2.html#DESCRIPTION) · [Anonymous Memory](https://docs.kernel.org/admin-guide/mm/concepts.html#anonymous-memory) · [Reclaim](https://docs.kernel.org/admin-guide/mm/concepts.html#reclaim) · [OOM Killer](https://docs.kernel.org/admin-guide/mm/concepts.html#oom-killer)
 
-**Before module 05** · HTB recommends Stack-Based Buffer Overflows on Linux x86 as background. Check that you can distinguish local data, a call frame and a memory error in a report from your own program. Separate the observed failure from the suspected cause.
+**Quick check before stage 12** · Check that you can distinguish local data, a call frame and a memory error in a report from your own program. Separate the observed failure from the suspected cause.
 
 [GDB §8.2 · Backtraces](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Backtrace.html) · [AddressSanitizer · Reading reports](https://clang.llvm.org/docs/AddressSanitizer.html)
 
@@ -320,7 +322,19 @@ Use the free reading groups below in order, or the corresponding TrainSec Linux 
 
 **Optional references and paid alternatives** · [TrainSec · Linux Internals for Windows Professionals](https://trainsec.net/courses/linux-internals-for-windows-professionals/) · [The Linux Programming Interface · book](https://man7.org/tlpi/)
 
-### 12 · Linux Process Injections & Detections
+### 12 · Stack-Based Buffer Overflows on Linux x86
+
+*Full HTB prep · 13 sections · 7 hours*
+
+Finish all 13 sections, exercises and assessments in Academy before CDEP 05 · Linux Process Injections & Detections.
+
+**Why this comes next** · HTB recommends this module as background for CDEP 05. This plan includes the full course. Academy estimates 7 hours.
+
+[HTB · CDEP 05 prerequisites](https://academy.hackthebox.com/course/preview/linux-process-injections--detections)
+
+**Completion check** · Academy shows 100% completion for Stack-Based Buffer Overflows on Linux x86.
+
+### 13 · Linux Process Injections & Detections
 
 *HTB 05 · 20 sections* · [Open module in Academy](https://academy.hackthebox.com/course/preview/linux-process-injections--detections)
 
@@ -330,7 +344,7 @@ Read the Linux evidence in the context of a specific process and point in time. 
 
 **Practice check** · Explain why a mapped region deserves attention, show a corroborating observation and identify a plausible benign explanation.
 
-### 13 · Windows Low Level Detectability
+### 14 · Windows Low Level Detectability
 
 *HTB 06 · 17 sections* · [Open module in Academy](https://academy.hackthebox.com/course/preview/windows-low-level-detectability)
 
@@ -340,11 +354,11 @@ Return to Windows and trace one application action through the API, the sensor a
 
 ## Identity and APIs
 
-### 14 · Windows security and access decisions
+### 15 · Windows security and access decisions
 
 *Study prep*
 
-Use the security chapters of Windows Internals Day 5 now. Leave the I/O chapters until stage 22.
+Use the security chapters of Windows Internals Day 5 now. Leave the I/O chapters until stage 25.
 
 **Security in Detail** · Read through Local Security Authority, then the UAC sign-in process. Separate authentication from authorization.
 
@@ -362,7 +376,7 @@ Use the security chapters of Windows Internals Day 5 now. Leave the I/O chapters
 
 **Optional references and paid alternatives** · [TrainSec · Windows Internals Day 5](https://trainsec.net/courses/windows-internals-day-5/)
 
-### 15 · Detecting Access Token Manipulation Attacks
+### 16 · Detecting Access Token Manipulation Attacks
 
 *HTB 07 · 17 sections* · [Open module in Academy](https://academy.hackthebox.com/course/preview/detecting-access-token-manipulation-attacks)
 
@@ -374,7 +388,7 @@ Compare identity evidence before and after one operation. Decide which identity 
 
 **Practice check** · Show which account owned the process, which identity acted and which record supports your conclusion.
 
-### 16 · Windows API Monitoring and Hooking
+### 17 · Windows API Monitoring and Hooking
 
 *HTB 08 · 12 sections* · [Open module in Academy](https://academy.hackthebox.com/course/preview/windows-api-monitoring-and-hooking)
 
@@ -384,7 +398,7 @@ Compare what an API monitor records with what the operating system reports. Iden
 
 [COM clients and servers](https://learn.microsoft.com/en-us/windows/win32/com/com-clients-and-servers) · [COM objects and interfaces](https://learn.microsoft.com/en-us/windows/win32/com/com-objects-and-interfaces)
 
-**Check the privilege context** · HTB recommends Windows Privilege Escalation as background. Given an access record, distinguish group membership, an enabled privilege and a permission on the target. State which evidence supports a change of authority.
+**Quick check before stage 18** · Given an access record, distinguish group membership, an enabled privilege and a permission on the target. State which evidence supports a change of authority.
 
 [Privileges](https://learn.microsoft.com/en-us/windows/win32/secauthz/privileges) · [Access checks](https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object)
 
@@ -392,7 +406,19 @@ Compare what an API monitor records with what the operating system reports. Iden
 
 ## Windows investigations
 
-### 17 · Privilege Escalation Tradecraft Analysis
+### 18 · Windows Privilege Escalation
+
+*Full HTB prep · 33 sections · 32 hours*
+
+Finish all 33 sections, exercises and assessments in Academy before CDEP 09 · Privilege Escalation Tradecraft Analysis.
+
+**Why this comes next** · HTB recommends this module as background for CDEP 09. This plan includes the full course. Academy estimates 32 hours (4 days × 8 hours).
+
+[HTB · CDEP 09 prerequisites](https://academy.hackthebox.com/course/preview/privilege-escalation-tradecraft-analysis)
+
+**Completion check** · Academy shows 100% completion for Windows Privilege Escalation.
+
+### 19 · Privilege Escalation Tradecraft Analysis
 
 *HTB 09 · 24 sections* · [Open module in Academy](https://academy.hackthebox.com/course/preview/privilege-escalation-tradecraft-analysis)
 
@@ -400,7 +426,7 @@ Compare the security context at the beginning and end of a Windows investigation
 
 **Practice check** · Write a finding that distinguishes a request for more access from a confirmed change. Name the record that supports it.
 
-### 18 · Persistence Tradecraft Analysis
+### 20 · Persistence Tradecraft Analysis
 
 *HTB 10 · 18 sections* · [Open module in Academy](https://academy.hackthebox.com/course/preview/persistence-tradecraft-analysis)
 
@@ -412,19 +438,31 @@ Build a timeline that separates a change in configuration, the next launch and t
 
 **Practice check** · Demonstrate how you would distinguish a configured item from one that actually ran.
 
-### 19 · WMI Tradecraft Analysis
+### 21 · WMI Tradecraft Analysis
 
 *HTB 11 · 12 sections* · [Open module in Academy](https://academy.hackthebox.com/course/preview/wmi-tradecraft-analysis)
 
 Trace a management request from the client to the provider. Compare normal administration with the activity under review.
 
-**Before module 12 · Domain identity** · HTB recommends Active Directory Enumeration & Attacks as background. Draw the account domain, resource domain and direction of trust. Explain what a successful sign-in proves and which separate record would show access to a resource.
+**Quick check before stage 22** · Draw the account domain, resource domain and direction of trust. Explain what a successful sign-in proves and which separate record would show access to a resource.
 
 [AD logical model](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-the-active-directory-logical-model) · [Authentication and domain trusts](https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/windows-authentication-concepts) · [Permissions and inheritance](https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/access-control)
 
 **Practice check** · Explain the purpose of a WMI event subscription, identify the records supporting attribution and document one uncertainty.
 
-### 20 · Credential Access Tradecraft Analysis
+### 22 · Active Directory Enumeration & Attacks
+
+*Full HTB prep · 36 sections · 56 hours*
+
+Finish all 36 sections, exercises and assessments in Academy before CDEP 12 · Credential Access Tradecraft Analysis.
+
+**Why this comes next** · HTB recommends this module as background for CDEP 12. This plan includes the full course. Academy estimates 56 hours (7 days × 8 hours).
+
+[HTB · CDEP 12 prerequisites](https://academy.hackthebox.com/course/preview/credential-access-tradecraft-analysis)
+
+**Completion check** · Academy shows 100% completion for Active Directory Enumeration & Attacks.
+
+### 23 · Credential Access Tradecraft Analysis
 
 *HTB 12 · 21 sections* · [Open module in Academy](https://academy.hackthebox.com/course/preview/credential-access-tradecraft-analysis)
 
@@ -436,7 +474,7 @@ Correlate domain and endpoint records. Separate validation, creation of a sessio
 
 ## Kernel telemetry
 
-### 21 · Windows kernel mechanisms
+### 24 · Windows kernel mechanisms
 
 *Study prep*
 
@@ -458,7 +496,7 @@ Use the selected Day 3 chapters to connect a kernel observation to a searchable 
 
 **Optional references and paid alternatives** · [TrainSec · Windows Internals Day 3](https://trainsec.net/courses/windows-internals-day-3/)
 
-### 22 · Windows I/O and drivers
+### 25 · Windows I/O and drivers
 
 *Study prep*
 
@@ -480,7 +518,7 @@ Return to the remaining Day 5 chapters. Follow a normal file read from request t
 
 **Optional references and paid alternatives** · [TrainSec · Windows Internals Day 5](https://trainsec.net/courses/windows-internals-day-5/)
 
-### 23 · Windows Kernel Telemetry & Detection Techniques
+### 26 · Windows Kernel Telemetry & Detection Techniques
 
 *HTB 13 · 25 sections* · [Open module in Academy](https://academy.hackthebox.com/course/preview/windows-kernel-telemetry--detection-techniques)
 
@@ -494,7 +532,7 @@ Reconcile two observations of the same event. Check the event version, provider,
 
 ## Rehearsal and exam
 
-### 24 · Investigate an unfamiliar case
+### 27 · Investigate an unfamiliar case
 
 *Practice*
 
@@ -512,7 +550,7 @@ Choose one authorized practice case you have never seen. This two-session rehear
 
 **Practice check** · Another analyst can reproduce the findings and distinguish direct evidence from inference. If they cannot, revise your weakest finding and repeat the check.
 
-### 25 · CDEP exam and professional report
+### 28 · CDEP exam and professional report
 
 *Certification*
 

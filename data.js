@@ -1,15 +1,12 @@
 window.ROADMAP = {
   "updated": "2026-12-19",
-  "version": "2.0",
+  "version": "2.1",
   "title": "Road to HTB CDEP",
-  "summary": "A 25-stage guide to HTB Certified Detection Engineering Principal. Work through all 13 modules in order, with free readings and practical checks before you need each skill.",
+  "summary": "A 28-stage study plan for HTB Certified Detection Engineering Principal. Follow all 13 path modules in order, with three full HTB prep modules, free readings and a timed practice report.",
   "changes": [
-    "The range comes first, after the required Purple introduction. The opening check helps experienced analysts decide what to skip.",
-    "Prepare for the first decompiler example in module 02. Follow a small program you compiled before looking at unfamiliar code.",
-    "Three recommendations from the original guide now have practice checks before modules 05, 09 and 12. They cover crash evidence, Windows privileges and domain trust.",
-    "Use the free Windows and Linux readings in sequence. Each group identifies the corresponding TrainSec chapters for readers who already own them.",
-    "Finish with an unfamiliar case, a tested detection and a report another analyst can reproduce.",
-    "Check off stages in the browser and resume at the first unfinished one. The Markdown edition has its own checklist."
+    "Complete three full Academy modules before CDEP 05, 09 and 12. The short checks still help you review the material before each course.",
+    "The three modules add 82 sections and an estimated 95 hours, or 19 five-hour study days.",
+    "Your saved stages stay checked in this browser. The new stages start unchecked. The official CDEP path still has 13 modules and 250 sections."
   ],
   "officialOrder": [
     "detection-range",
@@ -874,8 +871,8 @@ window.ROADMAP = {
               ]
             },
             {
-              "label": "Before module 05",
-              "text": "HTB recommends Stack-Based Buffer Overflows on Linux x86 as background. Check that you can distinguish local data, a call frame and a memory error in a report from your own program. Separate the observed failure from the suspected cause.",
+              "label": "Quick check before stage 12",
+              "text": "Check that you can distinguish local data, a call frame and a memory error in a report from your own program. Separate the observed failure from the suspected cause.",
               "links": [
                 [
                   "GDB §8.2 · Backtraces",
@@ -885,8 +882,7 @@ window.ROADMAP = {
                   "AddressSanitizer · Reading reports",
                   "https://clang.llvm.org/docs/AddressSanitizer.html"
                 ]
-              ],
-              "id": "linux-buffer-overflows"
+              ]
             }
           ],
           "alternatives": [
@@ -899,6 +895,29 @@ window.ROADMAP = {
               "https://man7.org/tlpi/"
             ]
           ]
+        },
+        {
+          "id": "linux-buffer-overflows",
+          "title": "Stack-Based Buffer Overflows on Linux x86",
+          "kind": "Full HTB prep · 13 sections · 7 hours",
+          "prepFor": 5,
+          "prepHours": 7,
+          "sections": 13,
+          "summary": "Finish all 13 sections, exercises and assessments in Academy before CDEP 05 · Linux Process Injections & Detections.",
+          "groups": [
+            {
+              "label": "Why this comes next",
+              "text": "HTB recommends this module as background for CDEP 05. This plan includes the full course. Academy estimates 7 hours.",
+              "links": [
+                [
+                  "HTB · CDEP 05 prerequisites",
+                  "https://academy.hackthebox.com/course/preview/linux-process-injections--detections"
+                ]
+              ]
+            }
+          ],
+          "goal": "Academy shows 100% completion for Stack-Based Buffer Overflows on Linux x86.",
+          "alternatives": []
         },
         {
           "id": "linux-injection",
@@ -940,7 +959,7 @@ window.ROADMAP = {
           "id": "windows-security",
           "title": "Windows security and access decisions",
           "kind": "Study prep",
-          "summary": "Use the security chapters of Windows Internals Day 5 now. Leave the I/O chapters until stage 22.",
+          "summary": "Use the security chapters of Windows Internals Day 5 now. Leave the I/O chapters until stage 25.",
           "goal": "Given a sample access decision, identify the caller, target, requested right and outcome. Explain how an integrity policy can affect it.",
           "groups": [
             {
@@ -1055,8 +1074,8 @@ window.ROADMAP = {
               "id": "com-wmi"
             },
             {
-              "label": "Check the privilege context",
-              "text": "HTB recommends Windows Privilege Escalation as background. Given an access record, distinguish group membership, an enabled privilege and a permission on the target. State which evidence supports a change of authority.",
+              "label": "Quick check before stage 18",
+              "text": "Given an access record, distinguish group membership, an enabled privilege and a permission on the target. State which evidence supports a change of authority.",
               "links": [
                 [
                   "Privileges",
@@ -1066,8 +1085,7 @@ window.ROADMAP = {
                   "Access checks",
                   "https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object"
                 ]
-              ],
-              "id": "windows-privesc-foundation"
+              ]
             }
           ],
           "alternatives": [],
@@ -1081,6 +1099,29 @@ window.ROADMAP = {
       "id": "windows-tradecraft",
       "title": "Windows investigations",
       "steps": [
+        {
+          "id": "windows-privesc-foundation",
+          "title": "Windows Privilege Escalation",
+          "kind": "Full HTB prep · 33 sections · 32 hours",
+          "prepFor": 9,
+          "prepHours": 32,
+          "sections": 33,
+          "summary": "Finish all 33 sections, exercises and assessments in Academy before CDEP 09 · Privilege Escalation Tradecraft Analysis.",
+          "groups": [
+            {
+              "label": "Why this comes next",
+              "text": "HTB recommends this module as background for CDEP 09. This plan includes the full course. Academy estimates 32 hours (4 days × 8 hours).",
+              "links": [
+                [
+                  "HTB · CDEP 09 prerequisites",
+                  "https://academy.hackthebox.com/course/preview/privilege-escalation-tradecraft-analysis"
+                ]
+              ]
+            }
+          ],
+          "goal": "Academy shows 100% completion for Windows Privilege Escalation.",
+          "alternatives": []
+        },
         {
           "id": "privesc-tradecraft",
           "title": "Privilege Escalation Tradecraft Analysis",
@@ -1132,8 +1173,8 @@ window.ROADMAP = {
           "goal": "Explain the purpose of a WMI event subscription, identify the records supporting attribution and document one uncertainty.",
           "groups": [
             {
-              "label": "Before module 12 · Domain identity",
-              "text": "HTB recommends Active Directory Enumeration & Attacks as background. Draw the account domain, resource domain and direction of trust. Explain what a successful sign-in proves and which separate record would show access to a resource.",
+              "label": "Quick check before stage 22",
+              "text": "Draw the account domain, resource domain and direction of trust. Explain what a successful sign-in proves and which separate record would show access to a resource.",
               "links": [
                 [
                   "AD logical model",
@@ -1147,14 +1188,36 @@ window.ROADMAP = {
                   "Permissions and inheritance",
                   "https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/access-control"
                 ]
-              ],
-              "id": "active-directory-foundation"
+              ]
             }
           ],
           "alternatives": [],
           "pathNumber": 11,
           "sections": 12,
           "moduleUrl": "https://academy.hackthebox.com/course/preview/wmi-tradecraft-analysis"
+        },
+        {
+          "id": "active-directory-foundation",
+          "title": "Active Directory Enumeration & Attacks",
+          "kind": "Full HTB prep · 36 sections · 56 hours",
+          "prepFor": 12,
+          "prepHours": 56,
+          "sections": 36,
+          "summary": "Finish all 36 sections, exercises and assessments in Academy before CDEP 12 · Credential Access Tradecraft Analysis.",
+          "groups": [
+            {
+              "label": "Why this comes next",
+              "text": "HTB recommends this module as background for CDEP 12. This plan includes the full course. Academy estimates 56 hours (7 days × 8 hours).",
+              "links": [
+                [
+                  "HTB · CDEP 12 prerequisites",
+                  "https://academy.hackthebox.com/course/preview/credential-access-tradecraft-analysis"
+                ]
+              ]
+            }
+          ],
+          "goal": "Academy shows 100% completion for Active Directory Enumeration & Attacks.",
+          "alternatives": []
         },
         {
           "id": "credential-access-tradecraft",
@@ -1442,9 +1505,10 @@ window.ROADMAP = {
     ]
   ],
   "pacing": [
-    "HTB estimates 600 hours for the path alone. My planning range is 1,200–1,500 hours including foundations, labs, review and the mock report. Your experience will change that estimate.",
-    "At five hours per study day, that works out to 240–300 days. Six days a week gives you 40–50 weeks. Reserve separate time for the exam, grading and a possible retake.",
-    "Spend two hours learning, two practicing the same material and one checking your work. Recalculate after stages 06, 08 and 19 using your actual hours."
+    "Allow 1,295–1,595 hours through the mock report. That works out to 259–319 five-hour study days. At five hours every day, the midpoint is 289 days, or about nine and a half months.",
+    "HTB estimates 600 hours for the official path. My original 1,200–1,500 hours already included that path, foundations, practice, review and the mock report. The three full modules add 7, 32 and 56 hours. Academy counts each estimated day as eight hours.",
+    "For a January 4, 2027 start, daily study puts the mock report between September 19 and November 18. Studying Monday through Saturday moves that window to November 1, 2027 through January 10, 2028. Reserve separate time for the exam, grading and any retake.",
+    "Spend two hours learning, two practicing the same material and one checking your work. Recalculate after stages 06, 08, 12, 18, 21 and 22 using your actual hours."
   ],
   "extra": [
     {
